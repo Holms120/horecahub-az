@@ -477,6 +477,207 @@ const POST_CONTENT = {
       `,
     },
   },
+  'kafe-acmaq-ucun-ne-lazimdir': {
+    title: {
+      az: 'Kafe açmaq üçün nə lazımdır: sənədlər, vergi, avadanlıq',
+      ru: 'Что нужно, чтобы открыть кафе: документы, налоги, оборудование',
+      en: 'What you need to open a café in Azerbaijan: documents, tax, equipment',
+    },
+    date: {
+      az: '1 Yanvar 2027',
+      ru: '1 января 2027',
+      en: 'January 1, 2027',
+    },
+    readTime: {
+      az: '5 dəqiqə',
+      ru: '5 минут',
+      en: '5 min read',
+    },
+    category: {
+      az: 'Praktiki bələdçi',
+      ru: 'Практическое руководство',
+      en: 'Practical Guide',
+    },
+    content: {
+      az: `
+        <p>Kafe açmaq üçün dörd iş görülməlidir: biznesi qeydiyyatdan keçirmək, uyğun yer tapıb sənədləşdirmək, qida təhlükəsizliyi reyestrinə düşmək, avadanlıq və komandanı hazırlamaq. Aşağıda bunların hamısı ardıcıllıqla verilib. Vergi rəqəmləri 1 yanvar 2027-ci il tarixinə yoxlanılıb.</p>
+        <h2>1. Biznesi qeydiyyatdan keçirin</h2>
+        <ul>
+        <li><strong>Forma:</strong> təkbaşına kiçik kafe üçün fərdi sahibkar, ortaq və ya investor varsa MMC.</li>
+        <li><strong>VÖEN və vergi rejimi:</strong> qeydiyyat zamanı seçilir. Növbəti bölməyə baxın.</li>
+        <li><strong>Kassa aparatı və POS-terminal:</strong> bir-birinə inteqrasiya olunmuş sistem götürün. Aşağı vergi dərəcəsi buna bağlıdır.</li>
+        </ul>
+        <h2>2. Vergi: hansı faizi ödəyəcəksiniz?</h2>
+        <div class="stats-grid">
+        <div class="stat"><span class="label">12 ayda 200,000 AZN-ə qədər</span><span class="value">2%</span></div>
+        <div class="stat"><span class="label">200,000 AZN-dən çox, nağd</span><span class="value">8%</span></div>
+        <div class="stat"><span class="label">200,000 AZN-dən çox, inteqrasiya olunmuş POS</span><span class="value">6%</span></div>
+        </div>
+        <p>Bunlar sadələşdirilmiş verginin dərəcələridir və dövriyyədən hesablanır. 6% dərəcəsi 1 yanvar 2026-cı ildən üç il müddətinə tətbiq olunur. 200,000 manatlıq hədd hesablananda 2026-cı ildən sonrakı POS ödənişləri yalnız yarısı qədər nəzərə alınır.</p>
+        <p>Diqqət: həddi keçdikdən sonra 8%-lik rejimi seçmək üçün vergi orqanına müraciət etmək lazımdır və bunun müddəti qısadır. Həddə yaxınlaşanda müddəti mühasiblə əvvəlcədən dəqiqləşdirin, əks halda ƏDV rejiminə keçə bilərsiniz.</p>
+        <h2>3. Yer: müqavilədən əvvəl nəyi yoxlamalı?</h2>
+        <ul>
+        <li>Obyekt qeyri-yaşayış sahəsi kimi qeydiyyatda olmalıdır.</li>
+        <li>İcarə müqaviləsi notariusda təsdiqlənməli və iaşə fəaliyyətinə icazə verməlidir.</li>
+        <li>Ventilyasiya, su, kanalizasiya və elektrik gücü mətbəxə çatmalıdır. Espresso maşını və soba üçün lazım olan gücü əvvəlcədən hesablayın.</li>
+        <li>İşıq, qaz və su müqavilələri sizin adınıza olmalıdır.</li>
+        <li>Yanğın təhlükəsizliyi: çıxış planı, odsöndürən və siqnalizasiya.</li>
+        </ul>
+        <h2>4. Qida təhlükəsizliyi</h2>
+        <p>"Qida təhlükəsizliyi haqqında" Qanuna görə iaşə obyekti yalnız tələblərə cavab verdikdən və qeydiyyatdan keçdikdən sonra müştəriyə xidmət göstərə bilər (maddə 19.2). Qeydiyyatsız fəaliyyət qadağandır (maddə 24.11). Qeydiyyatı təsdiqləyən sənəd Qida Təhlükəsizliyi Reyestrindən çıxarışdır.</p>
+        <p>Qida ilə təmasda olan işçilər işə başlamazdan əvvəl və sonra vaxtaşırı tibbi müayinədən, həmçinin gigiyena təlimindən keçməlidir (maddə 22.1).</p>
+        <h2>5. Fəaliyyətinizdən asılı olan icazələr</h2>
+        <ul>
+        <li><strong>Lövhə və çöl reklamı:</strong> açıq məkanda reklam yerləşdirmək üçün ayrıca icazə lazımdır.</li>
+        <li><strong>Musiqi:</strong> zalda musiqi səslənirsə, müəllif hüquqları üzrə razılaşma tələb oluna bilər.</li>
+        <li><strong>Alkoqol:</strong> satmağı planlaşdırırsınızsa, tələbləri açılışdan əvvəl Dövlət Vergi Xidmətindən dəqiqləşdirin. Mənbələr bu barədə fərqli məlumat verir.</li>
+        </ul>
+        <h2>6. Avadanlıq siyahısı</h2>
+        <ul>
+        <li><strong>Bar:</strong> <a href="/kateqoriya/qehve-bar">espresso maşını, qəhvə üyüdən</a></li>
+        <li><strong>Mətbəx:</strong> <a href="/kateqoriya/metbex-avadanligi">plitə, soba, mətbəx avadanlığı</a></li>
+        <li><strong>Soyutma:</strong> <a href="/kateqoriya/soyutma-texnikasi">soyuducu, vitrin, buz maşını</a></li>
+        <li><strong>Zal:</strong> <a href="/kateqoriya/mebel-dekor">stol, stul, dekor</a></li>
+        <li><strong>Servis:</strong> <a href="/kateqoriya/qab-qacaq">qab-qacaq və aksesuar</a></li>
+        <li><strong>Gigiyena:</strong> <a href="/kateqoriya/gigiyena-sanitariya">təmizlik və gigiyena vasitələri</a></li>
+        <li><strong>İlk stok:</strong> <a href="/kateqoriya/yeyinti-mehsullari">qəhvə, siroplar və ərzaq</a></li>
+        </ul>
+        <p>Büdcə məhduddursa, mebel və qab-qacağı işlənmiş almaq olar. Espresso maşını və soyuducuda isə əvvəlcə servis tarixçəsini və ehtiyat hissələrinin olub-olmadığını soruşun. Xərclərin bölgüsü üçün <a href="/blog/bakida-kafe-acmaq-real-xercler-2025">kafe açmağın xərcləri</a> məqaləsinə baxın.</p>
+        <h2>7. Komanda</h2>
+        <p>Kiçik kafe üçün başlanğıcda adətən iki barista, bir aşpaz və ya köməkçi, bir xidmətçi kifayət edir. Hər işçi ilə əmək müqaviləsi bağlanmalıdır. 1 yanvar 2027-ci ildən minimum əməkhaqqı ayda 500 manatdır.</p>
+        <h2>Hansı ardıcıllıqla?</h2>
+        <p>Əvvəl yeri texniki baxımdan yoxlayın, sonra icarə müqaviləsini bağlayın. Təmirə başlamazdan əvvəl avadanlığın siyahısını və ölçülərini dəqiqləşdirin, çünki su, elektrik və ventilyasiya xətləri ona görə çəkilir. Qeydiyyat və tibbi müayinələri açılış gününə saxlamayın.</p>
+        <p><em>Bu məqalə ümumi məlumatdır, hüquqi və ya vergi məsləhəti deyil. Qərar verməzdən əvvəl qaydaları rəsmi qurumdan dəqiqləşdirin.</em></p>
+        <h2>Mənbələr</h2>
+        <ul>
+        <li><a href="https://afsi.gov.az/uploads/useful/file/1755776300.pdf" target="_blank" rel="noopener">"Qida təhlükəsizliyi haqqında" Qanun</a></li>
+        <li><a href="https://afsa.gov.az/storage/pages/10792/176-vq-lisenziyalar-ve-icazeler-haqqinda.pdf" target="_blank" rel="noopener">"Lisenziyalar və icazələr haqqında" Qanun</a></li>
+        <li><a href="https://www.taxes.gov.az/uploads/2026/faq/FAQ2026.pdf" target="_blank" rel="noopener">Dövlət Vergi Xidməti: 2026-cı il dəyişiklikləri</a></li>
+        <li><a href="https://www.muhasibat.az/ictimai-iase-sektoru-vergi/" target="_blank" rel="noopener">Muhasibat.az: ictimai iaşədə vergi dərəcələri</a></li>
+        <li><a href="https://az-css.com/xeber-etrafli/restoran-acmaq-ucun-hansi-senedler-lazimdir-tam-huquqi-siyahi" target="_blank" rel="noopener">CSS Consulting: restoran üçün sənədlər</a></li>
+        <li><a href="https://1news.az/az/news/20270101131326666-Azerbaycanda-yanvarin-1-den-bir-sira-vergi-ve-sosial-deyishiklikler-quvveye-minib" target="_blank" rel="noopener">1news.az: 1 yanvar 2027 dəyişiklikləri</a></li>
+        </ul>
+      `,
+      ru: `
+        <p>Чтобы открыть кафе, нужно сделать четыре вещи: зарегистрировать бизнес, найти и оформить помещение, попасть в реестр безопасности пищевых продуктов, подготовить оборудование и команду. Ниже всё это по порядку. Налоговые цифры проверены на 1 января 2027 года.</p>
+        <h2>1. Зарегистрируйте бизнес</h2>
+        <ul>
+        <li><strong>Форма:</strong> для небольшого кафе без партнёров подойдёт индивидуальный предприниматель, с партнёром или инвестором лучше ООО (MMC).</li>
+        <li><strong>VÖEN и налоговый режим:</strong> выбираются при регистрации, подробнее в следующем разделе.</li>
+        <li><strong>Касса и POS-терминал:</strong> берите интегрированную систему, от этого зависит пониженная ставка налога.</li>
+        </ul>
+        <h2>2. Налог: какой процент вы заплатите?</h2>
+        <div class="stats-grid">
+        <div class="stat"><span class="label">До 200 000 AZN за 12 месяцев</span><span class="value">2%</span></div>
+        <div class="stat"><span class="label">Свыше 200 000 AZN, наличные</span><span class="value">8%</span></div>
+        <div class="stat"><span class="label">Свыше 200 000 AZN, интегрированный POS</span><span class="value">6%</span></div>
+        </div>
+        <p>Это ставки упрощённого налога, он считается с оборота. Ставка 6% действует три года с 1 января 2026 года. При расчёте порога в 200 000 манатов оплаты через POS после этой даты учитываются только наполовину.</p>
+        <p>Важно: чтобы после превышения порога выбрать режим 8%, нужно подать заявление в налоговый орган, и срок на это короткий. Уточните его у бухгалтера заранее, иначе можно перейти на НДС.</p>
+        <h2>3. Помещение: что проверить до договора?</h2>
+        <ul>
+        <li>Объект должен быть зарегистрирован как нежилой.</li>
+        <li>Договор аренды должен быть заверен у нотариуса и разрешать деятельность общепита.</li>
+        <li>Вентиляции, воды, канализации и электрической мощности должно хватать для кухни. Заранее посчитайте мощность для эспрессо-машины и печи.</li>
+        <li>Договоры на свет, газ и воду должны быть на ваше имя.</li>
+        <li>Пожарная безопасность: план эвакуации, огнетушители, сигнализация.</li>
+        </ul>
+        <h2>4. Безопасность пищевых продуктов</h2>
+        <p>По закону «О безопасности пищевых продуктов» заведение может обслуживать гостей только после того, как выполнит требования и пройдёт регистрацию (статья 19.2). Работа без регистрации запрещена (статья 24.11). Подтверждающий документ: выписка из Реестра безопасности пищевых продуктов.</p>
+        <p>Сотрудники, которые контактируют с едой, проходят медосмотр до начала работы и затем периодически, а также обучение гигиене (статья 22.1).</p>
+        <h2>5. Разрешения, которые зависят от вашей деятельности</h2>
+        <ul>
+        <li><strong>Вывеска и наружная реклама:</strong> для размещения рекламы на открытом пространстве нужно отдельное разрешение.</li>
+        <li><strong>Музыка:</strong> если в зале играет музыка, может потребоваться соглашение по авторским правам.</li>
+        <li><strong>Алкоголь:</strong> если планируете продажу, уточните требования в Государственной налоговой службе до открытия. Источники расходятся в этом вопросе.</li>
+        </ul>
+        <h2>6. Список оборудования</h2>
+        <ul>
+        <li><strong>Бар:</strong> <a href="/ru/kateqoriya/qehve-bar">эспрессо-машина, кофемолка</a></li>
+        <li><strong>Кухня:</strong> <a href="/ru/kateqoriya/metbex-avadanligi">плита, печь, кухонное оборудование</a></li>
+        <li><strong>Холод:</strong> <a href="/ru/kateqoriya/soyutma-texnikasi">холодильник, витрина, льдогенератор</a></li>
+        <li><strong>Зал:</strong> <a href="/ru/kateqoriya/mebel-dekor">столы, стулья, декор</a></li>
+        <li><strong>Сервировка:</strong> <a href="/ru/kateqoriya/qab-qacaq">посуда и аксессуары</a></li>
+        <li><strong>Гигиена:</strong> <a href="/ru/kateqoriya/gigiyena-sanitariya">средства для уборки и гигиены</a></li>
+        <li><strong>Первая закупка:</strong> <a href="/ru/kateqoriya/yeyinti-mehsullari">кофе, сиропы и продукты</a></li>
+        </ul>
+        <p>При ограниченном бюджете мебель и посуду можно купить б/у. А у эспрессо-машины и холодильника сначала спросите историю обслуживания и наличие запчастей. Структура расходов разобрана в статье <a href="/ru/blog/bakida-kafe-acmaq-real-xercler-2025">о расходах на открытие кафе</a>.</p>
+        <h2>7. Команда</h2>
+        <p>Для старта небольшому кафе обычно хватает двух бариста, одного повара или помощника и одного официанта. С каждым сотрудником заключается трудовой договор. С 1 января 2027 года минимальная зарплата составляет 500 манатов в месяц.</p>
+        <h2>В каком порядке?</h2>
+        <p>Сначала проверьте помещение технически, потом подписывайте аренду. До начала ремонта определите список и размеры оборудования: по нему прокладывают воду, электричество и вентиляцию. Не оставляйте регистрацию и медосмотры на день открытия.</p>
+        <p><em>Статья носит общий характер и не является юридической или налоговой консультацией. Перед решением уточните правила в официальном органе.</em></p>
+        <h2>Источники</h2>
+        <ul>
+        <li><a href="https://afsi.gov.az/uploads/useful/file/1755776300.pdf" target="_blank" rel="noopener">Закон «О безопасности пищевых продуктов»</a></li>
+        <li><a href="https://afsa.gov.az/storage/pages/10792/176-vq-lisenziyalar-ve-icazeler-haqqinda.pdf" target="_blank" rel="noopener">Закон «О лицензиях и разрешениях»</a></li>
+        <li><a href="https://www.taxes.gov.az/uploads/2026/faq/FAQ2026.pdf" target="_blank" rel="noopener">Государственная налоговая служба: изменения 2026 года</a></li>
+        <li><a href="https://www.muhasibat.az/ictimai-iase-sektoru-vergi/" target="_blank" rel="noopener">Muhasibat.az: налоговые ставки в общепите</a></li>
+        <li><a href="https://az-css.com/xeber-etrafli/restoran-acmaq-ucun-hansi-senedler-lazimdir-tam-huquqi-siyahi" target="_blank" rel="noopener">CSS Consulting: документы для ресторана</a></li>
+        <li><a href="https://1news.az/az/news/20270101131326666-Azerbaycanda-yanvarin-1-den-bir-sira-vergi-ve-sosial-deyishiklikler-quvveye-minib" target="_blank" rel="noopener">1news.az: изменения с 1 января 2027 года</a></li>
+        </ul>
+      `,
+      en: `
+        <p>Opening a café in Azerbaijan takes four things: registering the business, finding and documenting the premises, getting into the food safety register, and preparing equipment and a team. Here they are in order. Tax figures were checked on 1 January 2027.</p>
+        <h2>1. Register the business</h2>
+        <ul>
+        <li><strong>Form:</strong> an individual entrepreneur suits a small café with one owner. With a partner or investor, choose a limited liability company (MMC).</li>
+        <li><strong>Tax ID (VÖEN) and tax regime:</strong> chosen at registration, see the next section.</li>
+        <li><strong>Cash register and POS terminal:</strong> get an integrated system, because the lower tax rate depends on it.</li>
+        </ul>
+        <h2>2. Tax: what rate will you pay?</h2>
+        <div class="stats-grid">
+        <div class="stat"><span class="label">Up to 200,000 AZN in 12 months</span><span class="value">2%</span></div>
+        <div class="stat"><span class="label">Over 200,000 AZN, cash</span><span class="value">8%</span></div>
+        <div class="stat"><span class="label">Over 200,000 AZN, integrated POS</span><span class="value">6%</span></div>
+        </div>
+        <p>These are simplified tax rates, charged on turnover. The 6% rate applies for three years from 1 January 2026. When the 200,000 manat threshold is measured, POS payments made after that date count at half their value.</p>
+        <p>Note: to choose the 8% regime after crossing the threshold you must apply to the tax authority, and the deadline is short. Check it with an accountant in advance, otherwise you may move to VAT.</p>
+        <h2>3. Premises: what to check before signing</h2>
+        <ul>
+        <li>The property must be registered as non-residential.</li>
+        <li>The lease must be notarised and allow food service.</li>
+        <li>Ventilation, water, drainage and electrical capacity must be enough for a kitchen. Work out the power your espresso machine and oven need beforehand.</li>
+        <li>Electricity, gas and water contracts must be in your name.</li>
+        <li>Fire safety: evacuation plan, extinguishers and alarm.</li>
+        </ul>
+        <h2>4. Food safety</h2>
+        <p>Under the Food Safety Law, a food service outlet may serve customers only after it meets the requirements and is registered (Article 19.2). Operating without registration is prohibited (Article 24.11). The supporting document is an extract from the Food Safety Register.</p>
+        <p>Staff in contact with food need a medical check before starting work and periodically afterwards, plus hygiene training (Article 22.1).</p>
+        <h2>5. Permits that depend on what you do</h2>
+        <ul>
+        <li><strong>Signs and outdoor advertising:</strong> placing advertising in an open space needs a separate permit.</li>
+        <li><strong>Music:</strong> if you play music, a copyright agreement may be required.</li>
+        <li><strong>Alcohol:</strong> if you plan to sell it, confirm the requirements with the State Tax Service before opening. Sources disagree on this point.</li>
+        </ul>
+        <h2>6. Equipment list</h2>
+        <ul>
+        <li><strong>Bar:</strong> <a href="/en/kateqoriya/qehve-bar">espresso machine, grinder</a></li>
+        <li><strong>Kitchen:</strong> <a href="/en/kateqoriya/metbex-avadanligi">cooker, oven, kitchen equipment</a></li>
+        <li><strong>Cold storage:</strong> <a href="/en/kateqoriya/soyutma-texnikasi">fridge, display case, ice machine</a></li>
+        <li><strong>Dining area:</strong> <a href="/en/kateqoriya/mebel-dekor">tables, chairs, decor</a></li>
+        <li><strong>Service:</strong> <a href="/en/kateqoriya/qab-qacaq">tableware and accessories</a></li>
+        <li><strong>Hygiene:</strong> <a href="/en/kateqoriya/gigiyena-sanitariya">cleaning and hygiene supplies</a></li>
+        <li><strong>First stock:</strong> <a href="/en/kateqoriya/yeyinti-mehsullari">coffee, syrups and ingredients</a></li>
+        </ul>
+        <p>On a tight budget, furniture and tableware can be bought used. For an espresso machine or fridge, ask for the service history and whether spare parts are available first. For a cost breakdown, see <a href="/en/blog/bakida-kafe-acmaq-real-xercler-2025">what it costs to open a café</a>.</p>
+        <h2>7. Team</h2>
+        <p>A small café can usually start with two baristas, one cook or kitchen assistant and one waiter. Every employee needs an employment contract. From 1 January 2027 the minimum wage is 500 manats a month.</p>
+        <h2>In what order?</h2>
+        <p>Check the premises technically first, then sign the lease. Settle the equipment list and dimensions before the fit-out starts, because water, power and ventilation lines are laid around them. Do not leave registration and medical checks until opening day.</p>
+        <p><em>This article is general information, not legal or tax advice. Confirm the rules with the official authority before you decide.</em></p>
+        <h2>Sources</h2>
+        <ul>
+        <li><a href="https://afsi.gov.az/uploads/useful/file/1755776300.pdf" target="_blank" rel="noopener">Food Safety Law (in Azerbaijani)</a></li>
+        <li><a href="https://afsa.gov.az/storage/pages/10792/176-vq-lisenziyalar-ve-icazeler-haqqinda.pdf" target="_blank" rel="noopener">Law on Licences and Permits (in Azerbaijani)</a></li>
+        <li><a href="https://www.taxes.gov.az/uploads/2026/faq/FAQ2026.pdf" target="_blank" rel="noopener">State Tax Service: 2026 changes (in Azerbaijani)</a></li>
+        <li><a href="https://www.muhasibat.az/ictimai-iase-sektoru-vergi/" target="_blank" rel="noopener">Muhasibat.az: tax rates in food service (in Azerbaijani)</a></li>
+        <li><a href="https://az-css.com/xeber-etrafli/restoran-acmaq-ucun-hansi-senedler-lazimdir-tam-huquqi-siyahi" target="_blank" rel="noopener">CSS Consulting: documents for a restaurant (in Azerbaijani)</a></li>
+        <li><a href="https://1news.az/az/news/20270101131326666-Azerbaycanda-yanvarin-1-den-bir-sira-vergi-ve-sosial-deyishiklikler-quvveye-minib" target="_blank" rel="noopener">1news.az: changes from 1 January 2027 (in Azerbaijani)</a></li>
+        </ul>
+      `,
+    },
+  },
 }
 
 export default function BlogPost() {
@@ -533,6 +734,7 @@ export default function BlogPost() {
           article p { color: #374151; line-height: 1.8; margin-bottom: 1rem; }
           article ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
           article ul li { color: #374151; margin-bottom: 0.4rem; line-height: 1.7; }
+          article a { color: #2563EB; text-decoration: underline; }
           article .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 1.5rem 0; }
           article .stat { background: #F0F7FF; border-radius: 12px; padding: 14px 16px; }
           article .stat .label { display: block; font-size: 12px; color: #6B7280; margin-bottom: 4px; }

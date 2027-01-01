@@ -5,6 +5,35 @@ import { itemListLd } from '../lib/schema'
 
 export const POSTS = [
   {
+    id: 'kafe-acmaq-ucun-ne-lazimdir',
+    title: {
+      az: 'Kafe açmaq üçün nə lazımdır: sənədlər, vergi, avadanlıq',
+      ru: 'Что нужно, чтобы открыть кафе: документы, налоги, оборудование',
+      en: 'What you need to open a café in Azerbaijan: documents, tax, equipment',
+    },
+    excerpt: {
+      az: 'Kafe açmaq üçün addım-addım siyahı: qeydiyyat, 2%, 6% və 8% vergi, yer, qida təhlükəsizliyi, avadanlıq və komanda.',
+      ru: 'Пошаговый список для открытия кафе в Азербайджане: регистрация, налог 2%, 6% и 8%, помещение, безопасность продуктов, оборудование и команда.',
+      en: 'A step-by-step list for opening a café: registration, 2%, 6% and 8% tax, premises, food safety, equipment and team.',
+    },
+    isoDate: '2027-01-01',
+    date: {
+      az: '1 Yanvar 2027',
+      ru: '1 января 2027',
+      en: 'January 1, 2027',
+    },
+    readTime: {
+      az: '5 dəqiqə',
+      ru: '5 минут',
+      en: '5 min read',
+    },
+    category: {
+      az: 'Praktiki bələdçi',
+      ru: 'Практическое руководство',
+      en: 'Practical Guide',
+    },
+  },
+  {
     id: 'azerbaycan-horeca-bazari-2025',
     title: {
       az: 'Azərbaycanda HoReCa Bazarı: 2025-ci il rəqəmləri',
