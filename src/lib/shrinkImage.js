@@ -1,3 +1,7 @@
+// Largest photo a user may pick. The storage buckets accept less (5 MB listings,
+// 2 MB avatars); shrinkImage brings the file under that before upload.
+export const MAX_PHOTO_MB = 15
+
 const MAX_SIDE = 1600
 const SKIP_BELOW = 300 * 1024
 

@@ -4,7 +4,7 @@ import { Camera, ChevronLeft, ChevronDown, CheckCircle2, AlertCircle, Loader2, T
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from 'react-i18next'
-import { shrinkImage } from '../lib/shrinkImage'
+import { shrinkImage, MAX_PHOTO_MB } from '../lib/shrinkImage'
 
 export default function EditProfile() {
   const { t } = useTranslation()
@@ -81,9 +81,8 @@ export default function EditProfile() {
     const file = e.target.files?.[0]
     if (!file) return
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-    const MAX_MB = 5
     if (!ALLOWED_TYPES.includes(file.type)) { alert(t('editProfile.avatarTypeError')); return }
-    if (file.size > MAX_MB * 1024 * 1024) { alert(t('editProfile.avatarSizeError', { mb: MAX_MB })); return }
+    if (file.size > MAX_PHOTO_MB * 1024 * 1024) { alert(t('editProfile.avatarSizeError', { mb: MAX_PHOTO_MB })); return }
     if (avatarPreview && avatarPreview.startsWith('blob:')) URL.revokeObjectURL(avatarPreview)
     setAvatarFile(file)
     setAvatarPreview(URL.createObjectURL(file))
