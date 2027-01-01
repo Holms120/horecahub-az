@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   server: {
     port: process.env.PORT ? Number(process.env.PORT) : 5173,
   },
+  // Bundle every dependency into the server build. Left external, Vercel has to
+  // guess which files of each package the function needs, and it missed some.
+  ssr: { noExternal: true },
   build: {
     // Explicit floor instead of Vite's default 'modules'. esbuild only lowers
     // SYNTAX — it never polyfills built-in methods — so anything newer than
@@ -16,7 +19,7 @@ export default defineConfig({
         // Everything used to land in one ~837 kB entry chunk, so every deploy
         // invalidated the whole bundle for returning visitors. Splitting the
         // big, rarely-changing vendors lets them stay cached across releases.
-        manualChunks(id) {
+        manualChunks: isSsrBuild ? undefined : id => {
           if (!id.includes('node_modules')) return
           if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-'))
             return 'vendor-charts'
@@ -32,4 +35,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 700,
   },
-})
+}))
