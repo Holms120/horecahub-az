@@ -116,14 +116,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-16 gap-4 lg:gap-8">
+        <div className="flex items-center h-16 gap-4 xl:gap-5">
 
           <Link to="/" className="flex-shrink-0">
             <Logo height={32} />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-4 flex-1 min-w-0">
+          <nav className="hidden xl:flex items-center gap-3 flex-1 min-w-0">
             {/* Avadanlıq dropdown */}
             <div className="relative"
               onMouseEnter={() => { clearTimeout(equipmentTimer.current); setEquipmentOpen(true) }}
@@ -180,12 +180,12 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop right: Search | Post | Lang | User */}
-          <div className="hidden md:flex items-center flex-shrink-0 ml-auto">
-            <Link to="/listings" className="p-2 text-gray-500 hover:text-navy hover:bg-gray-50 rounded-lg transition-colors">
+          <div className="hidden xl:flex items-center flex-shrink-0 ml-auto">
+            <Link to="/listings" aria-label={t('nav.search')} className="p-2 text-gray-500 hover:text-navy hover:bg-gray-50 rounded-lg transition-colors">
               <Search size={20} />
             </Link>
 
-            <div className="flex items-center gap-4 border-l border-gray-200 pl-4 ml-3">
+            <div className="flex items-center gap-3 border-l border-gray-200 pl-3 ml-1">
               <Link to="/sell"
                 className="inline-flex items-center gap-2 px-4 py-2 border border-blue-600 text-blue-600 text-sm font-semibold rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap">
                 <Plus size={16} /> {t('nav.postListing')}
@@ -287,7 +287,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden ml-auto">
+          <div className="flex items-center gap-2 xl:hidden ml-auto">
             <Link to="/sell" className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg whitespace-nowrap">
               + Elan
             </Link>
@@ -311,7 +311,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+        <div className="xl:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
           {user && (
             <div className="flex items-center gap-2.5 pb-3 mb-1 border-b border-gray-100">
               <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">

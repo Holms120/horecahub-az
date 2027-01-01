@@ -199,6 +199,7 @@ export default function FilterSidebar({ filters, onChange, onClear }) {
 
       <Section title={t('filter.city')}>
         <select
+          aria-label={t('filter.city')}
           value={filters.city}
           onChange={e => onChange({ ...filters, city: e.target.value })}
           className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white"

@@ -13,6 +13,7 @@ import { CITIES } from '../data/mockData'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
 import { useTranslation } from 'react-i18next'
+import { shrinkImage } from '../lib/shrinkImage'
 
 const ICON_MAP = { ChefHat, Coffee, Thermometer, UtensilsCrossed, LayoutGrid, Wine, Users, Truck, ShoppingBasket, Shirt, Wrench, Printer, HardHat, Scale, GlassWater }
 
@@ -185,7 +186,8 @@ export default function EditListing() {
 
     // Upload new files
     const newUrls = []
-    for (const file of newFiles) {
+    for (const original of newFiles) {
+      const file     = await shrinkImage(original)
       const ext      = file.name.split('.').pop().toLowerCase()
       const fileName = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
       const { error: uploadErr } = await supabase.storage

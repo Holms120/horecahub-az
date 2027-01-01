@@ -6,6 +6,7 @@ import { MapPin, Package } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { getInitialData } from '../lib/initialData'
 import { itemListLd } from '../lib/schema'
+import Photo from '../components/Photo'
 
 export default function Suppliers() {
   const { t } = useTranslation()
@@ -58,7 +59,7 @@ export default function Suppliers() {
                 <div className="flex items-center gap-4 mb-3">
                   <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xl overflow-hidden flex-shrink-0 border border-gray-200">
                     {s.logo_url
-                      ? <img src={s.logo_url} alt={s.company_name || s.full_name || ''} loading="lazy" decoding="async" width="56" height="56" className="w-full h-full object-cover" />
+                      ? <Photo src={s.logo_url} widths={[128]} sizes="56px" alt={s.company_name || s.full_name || ''} loading="lazy" decoding="async" width="56" height="56" className="w-full h-full object-cover" />
                       : (s.company_name || s.full_name || 'T').charAt(0).toUpperCase()
                     }
                   </div>

@@ -128,8 +128,8 @@ export default function Blog() {
                 className="block bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">{category}</span>
-                  <span className="text-xs text-gray-400">{date}</span>
-                  <span className="text-xs text-gray-400">· {readTime}</span>
+                  <span className="text-xs text-gray-500">{date}</span>
+                  <span className="text-xs text-gray-500">· {readTime}</span>
                 </div>
                 <h2 className="text-xl font-bold text-[#0A2342] mb-2 hover:text-blue-600 transition-colors">{title}</h2>
                 <p className="text-gray-500 text-sm leading-relaxed">{excerpt}</p>

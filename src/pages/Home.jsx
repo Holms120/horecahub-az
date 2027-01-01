@@ -198,6 +198,7 @@ export default function Home() {
           {/* Search bar */}
           <form onSubmit={handleSearch} className="bg-white rounded-2xl shadow-xl p-2 flex flex-row gap-2 max-w-2xl mx-auto">
             <select
+              aria-label={t('hero.allCategories')}
               value={category}
               onChange={e => setCategory(e.target.value)}
               className="sm:w-44 flex-shrink-0 px-3 py-2.5 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"
@@ -236,6 +237,7 @@ export default function Home() {
               </div>
               <button
                 type="submit"
+                aria-label={t('hero.searchBtn')}
                 className="px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2"
               >
                 <Search size={16} />
@@ -287,12 +289,13 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {listings.map(listing => (
+              {listings.map((listing, i) => (
                 <ListingCard
                   key={listing.id}
                   listing={listing}
                   viewCount={viewCounts[listing.id] || 0}
                   favorited={user ? favIds.has(listing.id) : false}
+                  priority={i < 2}
                 />
               ))}
             </div>

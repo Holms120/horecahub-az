@@ -1,5 +1,6 @@
 {
   "nav": {
+    "search": "Axtarış",
     "staff": "Kadrlar",
     "suppliers": "Təchizatçılar",
     "howItWorks": "Necə işləyir",
@@ -65,6 +66,7 @@
     "showLess": "Azalt"
   },
   "listings": {
+    "sortLabel": "Sıralama",
     "heading": "HoReCa elanları",
     "title": "Elanlar — HorecaHub",
     "metaDesc": "HoReCa avadanlığı, ərzaq, kadr və təchizatçı elanları. Qiymətlərə baxın və satıcı ilə vasitəçisiz, birbaşa əlaqə saxlayın.",
@@ -130,6 +132,7 @@
     "deleteError": "Elan silinmədi. Yenidən cəhd edin."
   },
   "listingDetail": {
+    "share": "Paylaş",
     "back": "Geri",
     "allListings": "Elanlar",
     "edit": "Redaktə et",
@@ -507,7 +510,7 @@
     "contact": "Əlaqə",
     "terms": "İstifadə şərtləri",
     "privacy": "Məxfilik siyasəti",
-    "copyright": "© 2026 HorecaHub.az. Bütün hüquqlar qorunur.",
+    "copyright": "© {{year}} HorecaHub.az. Bütün hüquqlar qorunur.",
     "systemActive": "Sistem aktiv"
   },
   "supplierCategories": {
