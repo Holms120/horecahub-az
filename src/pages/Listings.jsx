@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { SlidersHorizontal, X, ChevronDown, Search, AlertCircle } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { normalizeListing } from '../lib/normalize'
@@ -187,10 +187,9 @@ export default function Listings() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Helmet>
-        <title>{t('listings.title')}</title>
-        <meta name="description" content={t('listings.metaDesc')} />
-      </Helmet>
+      <Seo path="/listings" title={t('listings.title')} description={t('listings.metaDesc')} />
+
+      <h1 className="text-2xl font-bold text-navy mb-4">{t('listings.heading')}</h1>
 
       {fetchError && (
         <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-sm text-red-700">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 import { MapPin, Phone, ShieldCheck, Package, Calendar, Pencil, Heart, Tag, Eye } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
@@ -126,11 +126,14 @@ export default function Profile() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Helmet>
-        <title>{`${profile.full_name || profile.company_name || 'Profil'} — HorecaHub`}</title>
-        <meta property="og:title" content={`${profile.full_name || profile.company_name || 'Profil'} — HorecaHub.az`} />
-        <meta property="og:url" content={`https://horecahub.az/profile/${profile.id}`} />
-      </Helmet>
+      <Seo
+        path={`/profile/${profile.id}`}
+        title={`${displayName} — HorecaHub`}
+        description={metaText(profile.description) || [displayName, profile.city].filter(Boolean).join(', ')}
+        image={profile.logo_url}
+        type="profile"
+        noindex={profile.account_type !== 'supplier'}
+      />
       {/* Header card */}
       <div className="bg-white border border-gray-200 rounded-2xl p-8 mb-8">
         <div className="flex flex-col sm:flex-row items-start gap-6">

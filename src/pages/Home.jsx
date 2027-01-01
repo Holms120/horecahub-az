@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import {
   Search, ChefHat, Coffee, Thermometer, UtensilsCrossed,
   LayoutGrid, Wine, Users, Truck, ShieldCheck, MessageCircle,
@@ -171,14 +171,11 @@ export default function Home() {
 
   return (
     <div>
-      <Helmet>
-        <title>{`HorecaHub — ${t('hero.title')}`}</title>
-        <meta name="description" content="Azərbaycanda HoReCa sektoru üçün ilk marketplace. Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa. Pulsuz qeydiyyat." />
-        <meta property="og:title" content="HorecaHub — HoReCa Marketplace" />
-        <meta property="og:description" content="Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa." />
-        <meta property="og:image" content="https://horecahub.az/og-image.png" />
-        <meta property="og:url" content="https://horecahub.az" />
-      </Helmet>
+      <Seo
+        path="/"
+        title={`HorecaHub — ${t('hero.title')}`}
+        description="Azərbaycanda HoReCa sektoru üçün ilk marketplace. Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa. Pulsuz qeydiyyat."
+      />
       {/* ── HERO ── */}
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">

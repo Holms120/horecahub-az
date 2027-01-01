@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Package } from 'lucide-react'
 import { supabase } from '../supabaseClient'
@@ -26,10 +26,7 @@ export default function Suppliers() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Helmet>
-        <title>{t('suppliers.metaTitle')}</title>
-        <meta name="description" content={t('suppliers.metaDesc')} />
-      </Helmet>
+      <Seo path="/suppliers" title={t('suppliers.metaTitle')} description={t('suppliers.metaDesc')} />
 
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-12">
         <div className="max-w-5xl mx-auto px-4 text-center">

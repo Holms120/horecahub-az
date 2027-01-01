@@ -62,6 +62,7 @@
     "cta_btn": "Elan yerləşdir"
   },
   "listings": {
+    "heading": "HoReCa elanları",
     "title": "Elanlar — HorecaHub",
     "metaDesc": "HoReCa avadanlıq, kadr və təchizatçı elanları. Azərbaycanda ən böyük HoReCa marketplace.",
     "searchPlaceholder": "Elan axtar...",
@@ -740,6 +741,7 @@
     "soft_beverages": "Alkoqolsuz içkilər"
   },
   "contact": {
+    "metaDesc": "HorecaHub komandası ilə əlaqə: telefon, e-poçt və sosial şəbəkələr. Elan, qeydiyyat və əməkdaşlıq suallarınızı bizə yazın.",
     "title": "Bizimlə əlaqə",
     "phone": "Telefon",
     "email": "E-poçt",

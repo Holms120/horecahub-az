@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 
 const POST_CONTENT = {
   'azerbaycan-horeca-bazari-2025': {
@@ -486,6 +486,7 @@ export default function BlogPost() {
 
   if (!post) return (
     <div className="min-h-screen flex items-center justify-center">
+      <Seo path={`/blog/${id}`} title={`${t('blog.notFound')} — HorecaHub`} noindex />
       <div className="text-center">
         <p className="text-gray-500 mb-4">{t('blog.notFound')}</p>
         <Link to="/blog" className="text-blue-600 hover:underline">{t('blog.back')}</Link>
@@ -501,12 +502,7 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Helmet>
-        <title>{title} — HorecaHub.az</title>
-        <meta name="description" content={content?.replace(/<[^>]*>/g, '').slice(0, 155)} />
-        <meta property="og:title" content={`${title} — HorecaHub.az`} />
-        <meta property="og:type" content="article" />
-      </Helmet>
+      <Seo path={`/blog/${id}`} title={`${title} — HorecaHub.az`} description={metaText(content)} type="article" />
       <div className="max-w-3xl mx-auto px-4 py-12">
         <Link to="/blog" className="text-sm text-blue-600 hover:underline mb-6 inline-block">{t('blog.back')}</Link>
         <div className="flex items-center gap-2 mb-4">

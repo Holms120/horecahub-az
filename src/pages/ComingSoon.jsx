@@ -1,14 +1,15 @@
-import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { Link, useLocation } from 'react-router-dom'
+import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { Clock } from 'lucide-react'
 
 export default function ComingSoon() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
 
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center">
-      <Helmet><title>{`${t('comingSoon.title')} — HorecaHub`}</title></Helmet>
+      <Seo path={pathname} title={`${t('comingSoon.title')} — HorecaHub`} noindex />
       <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
         <Clock size={36} className="text-blue-600" />
       </div>

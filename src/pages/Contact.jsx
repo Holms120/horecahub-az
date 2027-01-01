@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Phone, Mail, Instagram, Facebook, MessageCircle } from 'lucide-react'
@@ -84,7 +84,7 @@ export default function Contact() {
 
   return (
     <div>
-      <Helmet><title>{`${t('contact.title')} — HorecaHub`}</title></Helmet>
+      <Seo path="/contact" title={`${t('contact.title')} — HorecaHub`} description={t('contact.metaDesc')} />
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-16 md:py-20">

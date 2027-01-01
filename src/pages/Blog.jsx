@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 
 const POSTS = [
   {
@@ -102,10 +102,11 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Helmet>
-        <title>Blog — HorecaHub.az</title>
-        <meta name="description" content="Azərbaycan HoReCa sektoru haqqında analitik məqalələr, bazar rəqəmləri və praktiki məsləhətlər." />
-      </Helmet>
+      <Seo
+        path="/blog"
+        title="Blog — HorecaHub.az"
+        description="Azərbaycan HoReCa sektoru haqqında analitik məqalələr, bazar rəqəmləri və praktiki məsləhətlər."
+      />
       <div className="max-w-4xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-[#0A2342] mb-2">Blog</h1>
         <p className="text-gray-500 mb-10">{subtitleLabel[lang]}</p>

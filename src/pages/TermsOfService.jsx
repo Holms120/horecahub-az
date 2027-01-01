@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 
 function Section({ title, children }) {
   return (
@@ -22,7 +22,7 @@ function Li({ children }) {
 export default function TermsOfService() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <Helmet><title>İstifadə şərtləri — HorecaHub</title></Helmet>
+      <Seo path="/terms" title="İstifadə şərtləri — HorecaHub" />
       {/* Header */}
       <div className="mb-10">
         <p className="text-xs font-semibold text-blue-600 tracking-widest uppercase mb-2">Hüquqi sənəd</p>

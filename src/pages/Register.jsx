@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { Eye, EyeOff } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { notifyTelegram } from '../lib/notify'
@@ -116,7 +116,7 @@ export default function Register() {
   if (confirmed) {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4">
-        <Helmet><title>{t('auth.confirmEmail')} — HorecaHub</title></Helmet>
+        <Seo path="/register" title={`${t('auth.confirmEmail')} — HorecaHub`} noindex />
         <div className="w-full max-w-md text-center">
           <div className="text-6xl mb-6">✉️</div>
           <h1 className="text-2xl font-bold text-navy mb-3">{t('auth.confirmEmail')}</h1>
@@ -142,7 +142,7 @@ export default function Register() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4">
-      <Helmet><title>{t('auth.registerBtn')} — HorecaHub</title></Helmet>
+      <Seo path="/register" title={`${t('auth.registerBtn')} — HorecaHub`} noindex />
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <Link to="/"><Logo height={34} /></Link>

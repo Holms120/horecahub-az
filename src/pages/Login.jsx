@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { Eye, EyeOff } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { translateAuthError } from '../lib/authErrors'
@@ -35,7 +35,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4">
-      <Helmet><title>{t('auth.loginBtn')} — HorecaHub</title></Helmet>
+      <Seo path="/login" title={`${t('auth.loginBtn')} — HorecaHub`} noindex />
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link to="/"><Logo height={34} /></Link>

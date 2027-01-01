@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 import {
   MapPin, Clock, Heart, Share2, ShieldCheck,
   Star, ChevronLeft, Phone, ArrowRight,
@@ -26,6 +26,10 @@ function linkifyText(text) {
   )
 }
 
+// Row not found / malformed id. Any other error (network, timeout) must not
+// mark a live listing as noindex.
+const MISSING_ROW_CODES = ['PGRST116', '22P02']
+
 export default function ListingDetail() {
   const { t }        = useTranslation()
   const { id }       = useParams()
@@ -37,6 +41,7 @@ export default function ListingDetail() {
   const [similar, setSimilar]     = useState([])
   const [loading, setLoading]     = useState(true)
   const [notFound, setNotFound]   = useState(false)
+  const [missing, setMissing]     = useState(false)
   const [activeImg, setActiveImg]     = useState(0)
   const [isFavorited, setIsFavorited] = useState(false)
   const [favLoading, setFavLoading]   = useState(false)
@@ -65,7 +70,12 @@ export default function ListingDetail() {
         .eq('id', id)
         .single()
 
-      if (error || !data) { setNotFound(true); setLoading(false); return }
+      if (error || !data) {
+        setNotFound(true)
+        setMissing(MISSING_ROW_CODES.includes(error?.code))
+        setLoading(false)
+        return
+      }
 
       const normalized = normalizeListing(data)
       setListing(normalized)
@@ -171,6 +181,7 @@ export default function ListingDetail() {
   if (notFound || !listing) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+        {missing && <Seo path={`/listings/${id}`} title={`${t('listingDetail.notFound')} — HorecaHub`} noindex />}
         <div className="text-6xl mb-4">😕</div>
         <h2 className="text-xl font-bold text-navy mb-2">{t('listingDetail.notFound')}</h2>
         <p className="text-gray-500 mb-6">{t('listingDetail.notFoundDesc')}</p>
@@ -207,15 +218,13 @@ export default function ListingDetail() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <Helmet>
-        <title>{`${listing.title || 'Elan'} — ₼${listing.price || ''} | HorecaHub`}</title>
-        <meta name="description" content={listing.description?.slice(0, 155) || listing.title || ''} />
-        <meta property="og:title" content={`${listing.title} — HorecaHub.az`} />
-        <meta property="og:description" content={listing.description?.slice(0, 155) || ''} />
-        <meta property="og:image" content={listing.images?.[0] || 'https://horecahub.az/og-image.jpg'} />
-        <meta property="og:url" content={`https://horecahub.az/listings/${listing.id}`} />
-        <meta property="og:type" content="product" />
-      </Helmet>
+      <Seo
+        path={`/listings/${listing.id}`}
+        title={`${listing.title || 'Elan'}${listing.price ? ` — ₼${listing.price}` : ''} | HorecaHub`}
+        description={metaText(listing.description) || [listing.title, catLabel, city].filter(Boolean).join(', ')}
+        image={listing.images?.[0]}
+        type="product"
+      />
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
         <button onClick={() => navigate(-1)} className="flex items-center gap-1 hover:text-navy transition-colors">

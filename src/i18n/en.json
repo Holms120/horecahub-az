@@ -62,6 +62,7 @@
     "cta_btn": "Post listing"
   },
   "listings": {
+    "heading": "HoReCa listings",
     "title": "Listings — HorecaHub",
     "metaDesc": "HoReCa equipment, staff and supplier listings. Azerbaijan's largest HoReCa marketplace.",
     "searchPlaceholder": "Search listings...",
@@ -740,6 +741,7 @@
     "soft_beverages": "Non-alcoholic beverages"
   },
   "contact": {
+    "metaDesc": "Contact the HorecaHub team by phone, email or social media with questions about listings, registration or partnership.",
     "title": "Contact us",
     "phone": "Phone",
     "email": "Email",

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 
 export default function About() {
@@ -13,7 +13,7 @@ export default function About() {
 
   return (
     <div>
-      <Helmet><title>{`${t('about.title')} — HorecaHub`}</title></Helmet>
+      <Seo path="/about" title={`${t('about.title')} — HorecaHub`} description={metaText(t('about.who'))} />
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-16 md:py-20">
