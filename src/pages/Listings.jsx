@@ -122,7 +122,7 @@ export default function Listings() {
 
     let q = supabase
       .from('listings')
-      .select('*, listing_type, experience_years, work_type, skills, bio, certifications, requirements, other_description, profiles!left(id, full_name, company_name, account_type, logo_url, phone)', { count: 'exact' })
+      .select('*, listing_type, experience_years, work_type, skills, bio, certifications, requirements, other_description, profiles!left(id, full_name, company_name, account_type, logo_url)', { count: 'exact' })
       .eq('status', 'active')
 
     const term = sanitizeSearch(query)
