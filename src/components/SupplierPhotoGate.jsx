@@ -2,10 +2,9 @@ import { useRef, useState } from 'react'
 import { Camera, ImagePlus, LogOut } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
-import { shrinkImage } from '../lib/shrinkImage'
+import { shrinkImage, MAX_PHOTO_MB } from '../lib/shrinkImage'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const MAX_MB = 5
 
 // Storage writes require an authenticated session (own_folder_insert in
 // 004_storage_policies.sql), which does not exist yet at signup time while
@@ -32,7 +31,7 @@ export default function SupplierPhotoGate({ children }) {
     const f = e.target.files?.[0]
     if (!f) return
     if (!ALLOWED_TYPES.includes(f.type)) { setError('Yalnız JPG, PNG, WEBP formatlar qəbul edilir'); return }
-    if (f.size > MAX_MB * 1024 * 1024) { setError(`Maksimum fayl ölçüsü ${MAX_MB}MB-dır`); return }
+    if (f.size > MAX_PHOTO_MB * 1024 * 1024) { setError(`Maksimum fayl ölçüsü ${MAX_PHOTO_MB}MB-dır`); return }
     setError('')
     if (preview) URL.revokeObjectURL(preview)
     setFile(f)

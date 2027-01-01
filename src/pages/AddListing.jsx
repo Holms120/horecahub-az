@@ -14,7 +14,7 @@ import { CITIES } from '../data/mockData'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
 import { useTranslation } from 'react-i18next'
-import { shrinkImage } from '../lib/shrinkImage'
+import { shrinkImage, MAX_PHOTO_MB } from '../lib/shrinkImage'
 
 const ICON_MAP  = { ChefHat, Coffee, Thermometer, UtensilsCrossed, LayoutGrid, Wine, Users, Truck, Briefcase, Monitor, GraduationCap, Package, Store, ShoppingBasket, Shirt, Wrench, Printer, HardHat, Scale, ShieldCheck, GlassWater }
 
@@ -58,7 +58,6 @@ function TagInput({ tags, onChange, skillsPlaceholder }) {
   )
 }
 const MAX_FILES     = 5
-const MAX_MB        = 5
 const ALLOWED       = ['jpg', 'jpeg', 'png', 'webp']
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
@@ -168,7 +167,7 @@ export default function AddListing() {
         firstError = t('addListing.errFormat')
         continue
       }
-      if (file.size > MAX_MB * 1024 * 1024) {
+      if (file.size > MAX_PHOTO_MB * 1024 * 1024) {
         firstError = t('addListing.errSize')
         continue
       }

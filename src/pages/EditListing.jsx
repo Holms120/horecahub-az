@@ -13,7 +13,7 @@ import { CITIES } from '../data/mockData'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
 import { useTranslation } from 'react-i18next'
-import { shrinkImage } from '../lib/shrinkImage'
+import { shrinkImage, MAX_PHOTO_MB } from '../lib/shrinkImage'
 
 const ICON_MAP = { ChefHat, Coffee, Thermometer, UtensilsCrossed, LayoutGrid, Wine, Users, Truck, ShoppingBasket, Shirt, Wrench, Printer, HardHat, Scale, GlassWater }
 
@@ -24,7 +24,6 @@ const NO_CONDITION_categories = [
 ]
 
 const MAX_FILES     = 5
-const MAX_MB        = 5
 const ALLOWED       = ['jpg', 'jpeg', 'png', 'webp']
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const strip       = v => (v || '').replace(/<[^>]*>/g, '').trim()
@@ -142,7 +141,7 @@ export default function EditListing() {
         firstError = t('addListing.errFormat')
         continue
       }
-      if (file.size > MAX_MB * 1024 * 1024) {
+      if (file.size > MAX_PHOTO_MB * 1024 * 1024) {
         firstError = t('addListing.errSize')
         continue
       }
@@ -193,10 +192,13 @@ export default function EditListing() {
       const { error: uploadErr } = await supabase.storage
         .from('listings')
         .upload(fileName, file, { contentType: file.type })
-      if (!uploadErr) {
-        const { data: urlData } = supabase.storage.from('listings').getPublicUrl(fileName)
-        newUrls.push(urlData.publicUrl)
+      // Stop instead of silently saving the listing without the photo.
+      if (uploadErr) {
+        setSaveError(t('addListing.uploadError'))
+        setSaving(false)
+        return
       }
+      newUrls.push(supabase.storage.from('listings').getPublicUrl(fileName).data.publicUrl)
     }
 
     let query = supabase
