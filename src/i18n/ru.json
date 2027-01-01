@@ -176,7 +176,8 @@
     "notFound": "Объявление не найдено",
     "notFoundDesc": "Это объявление не существует или было удалено.",
     "backToListings": "Вернуться к объявлениям",
-    "perMonth": "/мес"
+    "perMonth": "/мес",
+    "whatsappText": "Здравствуйте! Пишу по вашему объявлению «{{title}}» на HorecaHub.az: {{url}}"
   },
   "addListing": {
     "title": "Разместить объявление",

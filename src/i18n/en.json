@@ -176,7 +176,8 @@
     "notFound": "Listing not found",
     "notFoundDesc": "This listing does not exist or has been deleted.",
     "backToListings": "Back to listings",
-    "perMonth": "/mo"
+    "perMonth": "/mo",
+    "whatsappText": "Hello! I am writing about your listing \"{{title}}\" on HorecaHub.az: {{url}}"
   },
   "addListing": {
     "title": "Post a Listing",
