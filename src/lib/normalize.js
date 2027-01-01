@@ -63,7 +63,6 @@ export function normalizeListing(row) {
       id: profile.id || row.user_id || '',
       name: sellerName,
       companyName: profile.company_name || '',
-      rating: 4.5,
       isVerified: profile.account_type === 'supplier',
       totalListings: 0,
       memberSince: row.created_at ? String(new Date(row.created_at).getFullYear()) : '',

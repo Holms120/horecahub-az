@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import Seo, { metaText } from '../components/Seo'
 import {
   MapPin, Clock, Heart, Share2, ShieldCheck,
-  Star, ChevronLeft, Phone, ArrowRight,
+  ChevronLeft, Phone, ArrowRight,
   Pencil, Trash2, Eye
 } from 'lucide-react'
 import { supabase } from '../supabaseClient'
@@ -418,12 +418,9 @@ export default function ListingDetail() {
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-1 mt-0.5">
-                  <Star size={12} className="fill-yellow-400 text-yellow-400" />
-                  <span className="text-sm text-gray-500">
-                    {seller.rating}{seller.memberSince ? ` · ${seller.memberSince}${t('listingDetail.memberSince')}` : ''}
-                  </span>
-                </div>
+                {seller.memberSince && (
+                  <p className="text-sm text-gray-500 mt-0.5">{seller.memberSince}{t('listingDetail.memberSince')}</p>
+                )}
               </div>
             </div>
             {seller.id && (
