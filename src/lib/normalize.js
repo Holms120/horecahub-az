@@ -51,6 +51,7 @@ export function normalizeListing(row) {
     bio:            row.bio             || '',
     certifications: row.certifications  || '',
     requirements:   row.requirements    || '',
+    hasOwnImages: hasImages,
     image: images[0],
     images,
     description: row.description || '',
@@ -61,7 +62,7 @@ export function normalizeListing(row) {
     seller: {
       id: profile.id || row.user_id || '',
       name: sellerName,
-      rating: 4.5,
+      companyName: profile.company_name || '',
       isVerified: profile.account_type === 'supplier',
       totalListings: 0,
       memberSince: row.created_at ? String(new Date(row.created_at).getFullYear()) : '',

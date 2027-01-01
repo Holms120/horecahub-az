@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 import {
   MapPin, Clock, Heart, Share2, ShieldCheck,
-  Star, ChevronLeft, Phone, ArrowRight,
+  ChevronLeft, Phone, ArrowRight,
   Pencil, Trash2, Eye
 } from 'lucide-react'
 import { supabase } from '../supabaseClient'
@@ -12,6 +12,10 @@ import { normalizeListing } from '../lib/normalize'
 import ListingCard from '../components/ListingCard'
 import ListingChat from '../components/ListingChat'
 import { useTranslation } from 'react-i18next'
+import { getInitialData } from '../lib/initialData'
+import { fetchListingByParam } from '../lib/listingQuery'
+import { listingBreadcrumbLd, listingLd } from '../lib/schema'
+import { categoryPath, listingPath } from '../lib/urls'
 import { useRelativeTime } from '../hooks/useRelativeTime'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
@@ -26,17 +30,22 @@ function linkifyText(text) {
   )
 }
 
+const SELECT = '*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)'
+
 export default function ListingDetail() {
   const { t }        = useTranslation()
-  const { id }       = useParams()
+  const { id: param } = useParams()   // <slug>-<short id>, or a full UUID in old links
   const navigate     = useNavigate()
   const { user }     = useAuth()
   const { catById, subById } = useCategories()
 
-  const [listing, setListing]     = useState(null)
-  const [similar, setSimilar]     = useState([])
-  const [loading, setLoading]     = useState(true)
+  const [initial] = useState(() => getInitialData(`listing:${param}`))
+  const [listing, setListing]     = useState(initial?.listing || null)
+  const [similar, setSimilar]     = useState(initial?.similar || [])
+  const [loading, setLoading]     = useState(!initial)
+  const id = listing?.id
   const [notFound, setNotFound]   = useState(false)
+  const [missing, setMissing]     = useState(false)
   const [activeImg, setActiveImg]     = useState(0)
   const [isFavorited, setIsFavorited] = useState(false)
   const [favLoading, setFavLoading]   = useState(false)
@@ -57,15 +66,23 @@ export default function ListingDetail() {
   const timeDisplay = useRelativeTime(listing?.createdAt)
 
   useEffect(() => {
+    let ignore = false
     async function load() {
-      setLoading(true)
-      const { data, error } = await supabase
-        .from('listings')
-        .select('*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)')
-        .eq('id', id)
-        .single()
+      if (getInitialData(`listing:${param}`) === null) setLoading(true)
+      setNotFound(false)
+      setActiveImg(0)
+      setPhoneRevealed(false)
+      const { row: data, missing: isMissing } = await fetchListingByParam(param, SELECT)
+      if (ignore) return
 
-      if (error || !data) { setNotFound(true); setLoading(false); return }
+      if (!data) {
+        // `missing` is only set when the row is known not to exist: a network
+        // error must not mark a live listing as noindex.
+        setNotFound(true)
+        setMissing(!!isMissing)
+        setLoading(false)
+        return
+      }
 
       const normalized = normalizeListing(data)
       setListing(normalized)
@@ -73,17 +90,19 @@ export default function ListingDetail() {
 
       const { data: simData } = await supabase
         .from('listings')
-        .select('*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)')
+        .select(SELECT)
         .eq('category', data.category)
         .eq('status', 'active')
-        .neq('id', id)
+        .neq('id', data.id)
         .limit(4)
+      if (ignore) return
 
       setSimilar((simData || []).map(normalizeListing))
       setLoading(false)
     }
     load()
-  }, [id])
+    return () => { ignore = true }
+  }, [param])
 
 
   // Track view
@@ -110,7 +129,7 @@ export default function ListingDetail() {
   }, [user, id])
 
   async function toggleFavorite() {
-    if (!user) { navigate('/login', { state: { from: `/listings/${id}` } }); return }
+    if (!user) { navigate('/login', { state: { from: `/listings/${param}` } }); return }
     setFavLoading(true)
     if (isFavorited) {
       await supabase.from('favorites').delete().eq('user_id', user.id).eq('listing_id', id)
@@ -171,6 +190,7 @@ export default function ListingDetail() {
   if (notFound || !listing) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+        {missing && <Seo path={`/listings/${param}`} title={`${t('listingDetail.notFound')} — HorecaHub`} noindex />}
         <div className="text-6xl mb-4">😕</div>
         <h2 className="text-xl font-bold text-navy mb-2">{t('listingDetail.notFound')}</h2>
         <p className="text-gray-500 mb-6">{t('listingDetail.notFoundDesc')}</p>
@@ -207,23 +227,31 @@ export default function ListingDetail() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <Helmet>
-        <title>{`${listing.title || 'Elan'} — ₼${listing.price || ''} | HorecaHub`}</title>
-        <meta name="description" content={listing.description?.slice(0, 155) || listing.title || ''} />
-        <meta property="og:title" content={`${listing.title} — HorecaHub.az`} />
-        <meta property="og:description" content={listing.description?.slice(0, 155) || ''} />
-        <meta property="og:image" content={listing.images?.[0] || 'https://horecahub.az/og-image.jpg'} />
-        <meta property="og:url" content={`https://horecahub.az/listings/${listing.id}`} />
-        <meta property="og:type" content="product" />
-      </Helmet>
+      <Seo
+        path={listingPath(listing)}
+        title={`${listing.title || 'Elan'}${listing.price ? ` — ₼${listing.price}` : ''} | HorecaHub`}
+        description={metaText(listing.description) || [listing.title, catLabel, city].filter(Boolean).join(', ')}
+        image={listing.hasOwnImages ? listing.images[0] : undefined}
+        type="product"
+        jsonLd={[
+          listingBreadcrumbLd(listing, t('home.breadcrumb'), catLabel),
+          listingLd(listing, { companyName: seller.companyName }),
+        ]}
+      />
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
         <button onClick={() => navigate(-1)} className="flex items-center gap-1 hover:text-navy transition-colors">
           <ChevronLeft size={16} /> {t('listingDetail.back')}
         </button>
         <span>/</span>
-        <Link to="/listings" className="hover:text-navy">{t('listingDetail.allListings')}</Link>
+        <Link to="/listings" className="hover:text-navy whitespace-nowrap">{t('listingDetail.allListings')}</Link>
         <span>/</span>
+        {catLabel && (
+          <>
+            <Link to={categoryPath(listing.category)} className="hover:text-navy whitespace-nowrap">{catLabel}</Link>
+            <span>/</span>
+          </>
+        )}
         <span className="text-navy font-medium truncate max-w-xs">{title}</span>
       </div>
 
@@ -250,6 +278,7 @@ export default function ListingDetail() {
         <div>
           <div className="aspect-square rounded-2xl overflow-hidden bg-gray-100 mb-3">
             <img src={images[activeImg] || images[0]} alt={title}
+              width="800" height="800" fetchPriority="high"
               className="w-full h-full object-cover" />
           </div>
           {images.length > 1 && (
@@ -259,7 +288,7 @@ export default function ListingDetail() {
                   className={`flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-colors ${
                     activeImg === i ? 'border-blue-600' : 'border-gray-200 hover:border-gray-300'
                   }`}>
-                  <img src={src} alt="" className="w-full h-full object-cover" />
+                  <img src={src} alt="" loading="lazy" decoding="async" width="80" height="80" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -389,12 +418,9 @@ export default function ListingDetail() {
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-1 mt-0.5">
-                  <Star size={12} className="fill-yellow-400 text-yellow-400" />
-                  <span className="text-sm text-gray-500">
-                    {seller.rating}{seller.memberSince ? ` · ${seller.memberSince}${t('listingDetail.memberSince')}` : ''}
-                  </span>
-                </div>
+                {seller.memberSince && (
+                  <p className="text-sm text-gray-500 mt-0.5">{seller.memberSince}{t('listingDetail.memberSince')}</p>
+                )}
               </div>
             </div>
             {seller.id && (
@@ -508,7 +534,7 @@ export default function ListingDetail() {
         <div>
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-bold text-navy">{t('listingDetail.similarListings')}</h2>
-            <Link to={`/listings?category=${listing.category}`}
+            <Link to={categoryPath(listing.category)}
               className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
               {t('listingDetail.viewAll')} <ArrowRight size={14} />
             </Link>

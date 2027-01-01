@@ -59,11 +59,15 @@
     "trust4_desc": "Məlumatlarınız SSL ilə qorunur",
     "cta_title": "Elanı pulsuz yerləşdir",
     "cta_desc": "5 dəqiqəyə aktiv. Qeydiyyat pulsuzdur.",
-    "cta_btn": "Elan yerləşdir"
+    "cta_btn": "Elan yerləşdir",
+    "metaDesc": "Azərbaycanda HoReCa sektoru üçün ilk marketplace. Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa. Pulsuz qeydiyyat.",
+    "breadcrumb": "Ana səhifə",
+    "showLess": "Azalt"
   },
   "listings": {
+    "heading": "HoReCa elanları",
     "title": "Elanlar — HorecaHub",
-    "metaDesc": "HoReCa avadanlıq, kadr və təchizatçı elanları. Azərbaycanda ən böyük HoReCa marketplace.",
+    "metaDesc": "HoReCa avadanlığı, ərzaq, kadr və təchizatçı elanları. Qiymətlərə baxın və satıcı ilə vasitəçisiz, birbaşa əlaqə saxlayın.",
     "searchPlaceholder": "Elan axtar...",
     "newest": "Ən yeni",
     "cheapest": "Ən ucuz",
@@ -82,7 +86,11 @@
     "error": "Elanlar yüklənərkən xəta baş verdi:",
     "apply": "Tətbiq et",
     "prev": "← Əvvəlki",
-    "next": "Növbəti →"
+    "next": "Növbəti →",
+    "metaDescCount": "{{count}} aktiv HoReCa elanı: avadanlıq, ərzaq, kadr və təchizatçılar. Qiymətlərə baxın və satıcı ilə vasitəçisiz, birbaşa əlaqə saxlayın.",
+    "intro": "Otel, restoran və kafelər üçün avadanlıq, ərzaq, kadr və xidmət elanları. Kateqoriya seçin və ya axtarış edin, sonra satıcı ilə birbaşa əlaqə saxlayın.",
+    "categoryTitle": "{{category}}: elanlar və qiymətlər",
+    "categoryIntro": "{{category}} üzrə HoReCa elanları. Satıcı ilə vasitəçisiz, birbaşa əlaqə saxlayın."
   },
   "filter": {
     "title": "Filtrlər",
@@ -740,6 +748,7 @@
     "soft_beverages": "Alkoqolsuz içkilər"
   },
   "contact": {
+    "metaDesc": "HorecaHub komandası ilə əlaqə: telefon, e-poçt və sosial şəbəkələr. Elan, qeydiyyat və əməkdaşlıq suallarınızı bizə yazın.",
     "title": "Bizimlə əlaqə",
     "phone": "Telefon",
     "email": "E-poçt",
@@ -822,14 +831,15 @@
   },
   "suppliers": {
     "metaTitle": "Təchizatçılar — HorecaHub.az",
-    "metaDesc": "Azərbaycanın HoReCa sektoru üçün təchizatçılar",
+    "metaDesc": "Azərbaycanda restoran, kafe və otellər üçün təchizatçı şirkətlər: qəhvə, sirop, ərzaq, avadanlıq. Profilə baxın və birbaşa əlaqə saxlayın.",
     "title": "Təchizatçılar",
     "subtitle": "HoReCa sektoru üçün təchizatçı şirkətlər",
     "empty": "Hələ təchizatçı yoxdur"
   },
   "blog": {
     "back": "← Bloga qayıt",
-    "notFound": "Məqalə tapılmadı"
+    "notFound": "Məqalə tapılmadı",
+    "metaDesc": "Azərbaycan HoReCa sektoru haqqında analitik məqalələr, bazar rəqəmləri və praktiki məsləhətlər."
   },
   "password": {
     "forgotMeta": "Şifrəni sıfırla",

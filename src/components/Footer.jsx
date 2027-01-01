@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react'
 import Logo from './Logo'
 import { useTranslation } from 'react-i18next'
+import { categoryPath } from '../lib/urls'
 
 export default function Footer() {
   const { t } = useTranslation()
@@ -10,8 +11,8 @@ export default function Footer() {
     {
       title: t('footer.platform'),
       links: [
-        { label: t('footer.equipment'),    href: '/listings?category=kitchen' },
-        { label: t('footer.staff'),        href: '/listings?category=staff' },
+        { label: t('footer.equipment'),    href: categoryPath('kitchen') },
+        { label: t('footer.staff'),        href: categoryPath('staff') },
         { label: t('footer.suppliers'),    href: '/suppliers' },
         { label: t('footer.allCategories'),href: '/listings' },
       ],

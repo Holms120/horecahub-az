@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 
 function Section({ title, children }) {
   return (
@@ -47,7 +47,7 @@ function Table({ rows }) {
 export default function PrivacyPolicy() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <Helmet><title>Məxfilik siyasəti — HorecaHub</title></Helmet>
+      <Seo path="/privacy" title="Məxfilik siyasəti — HorecaHub" />
       {/* Header */}
       <div className="mb-10">
         <p className="text-xs font-semibold text-blue-600 tracking-widest uppercase mb-2">Hüquqi sənəd</p>

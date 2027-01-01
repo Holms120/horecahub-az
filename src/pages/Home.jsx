@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { Link, useNavigate } from 'react-router-dom'
+import Seo from '../components/Seo'
 import {
   Search, ChefHat, Coffee, Thermometer, UtensilsCrossed,
   LayoutGrid, Wine, Users, Truck, ShieldCheck, MessageCircle,
@@ -17,6 +17,9 @@ import { sanitizeSearch } from '../lib/search'
 import ListingCard from '../components/ListingCard'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from 'react-i18next'
+import { getInitialData } from '../lib/initialData'
+import { organizationLd, websiteLd } from '../lib/schema'
+import { categoryPath, listingPath } from '../lib/urls'
 
 const ICON_MAP = {
   ChefHat, Coffee, Thermometer, UtensilsCrossed,
@@ -52,15 +55,16 @@ export default function Home() {
   const [suggestions, setSuggestions] = useState([])
   const [showSuggestions, setShowSuggestions] = useState(false)
   const searchRef = useRef(null)
-  const [listings, setListings] = useState([])
+  const [initial] = useState(() => getInitialData('home'))
+  const [listings, setListings] = useState(initial?.listings || [])
   const [viewCounts, setViewCounts] = useState({})
   const [favIds, setFavIds] = useState(() => new Set())
-  const [loadingListings, setLoadingListings] = useState(true)
-  const [stats, setStats] = useState({ listings: 0, sellers: 0 })
+  const [loadingListings, setLoadingListings] = useState(!initial)
+  const [stats, setStats] = useState(initial?.stats || { listings: 0, sellers: 0 })
   const { user } = useAuth()
   const navigate = useNavigate()
   const { categories } = useCategories()
-  const [activeCategoryIds, setActiveCategoryIds] = useState([])
+  const [activeCategoryIds, setActiveCategoryIds] = useState(initial?.activeCategoryIds || [])
   const [showAllCats, setShowAllCats] = useState(false)
 
   useEffect(() => {
@@ -82,7 +86,7 @@ export default function Home() {
 
   useEffect(() => {
     async function fetchData() {
-      setLoadingListings(true)
+      if (!initial) setLoadingListings(true)
       const [latestRes, countRes, sellersRes] = await Promise.all([
         supabase
           .from('listings')
@@ -158,11 +162,12 @@ export default function Home() {
 
   function handleSuggestionClick(suggestion) {
     setShowSuggestions(false)
-    navigate(`/listings/${suggestion.id}`)
+    navigate(listingPath(suggestion))
   }
 
   function handleSearch(e) {
     e.preventDefault()
+    if (category && !query) { navigate(categoryPath(category)); return }
     const params = new URLSearchParams()
     if (query) params.set('q', query)
     if (category) params.set('category', category)
@@ -171,14 +176,12 @@ export default function Home() {
 
   return (
     <div>
-      <Helmet>
-        <title>{`HorecaHub — ${t('hero.title')}`}</title>
-        <meta name="description" content="Azərbaycanda HoReCa sektoru üçün ilk marketplace. Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa. Pulsuz qeydiyyat." />
-        <meta property="og:title" content="HorecaHub — HoReCa Marketplace" />
-        <meta property="og:description" content="Avadanlıq, kadr və təchizatçı elanları. Vasitəçisiz, birbaşa." />
-        <meta property="og:image" content="https://horecahub.az/og-image.png" />
-        <meta property="og:url" content="https://horecahub.az" />
-      </Helmet>
+      <Seo
+        path="/"
+        title={`HorecaHub — ${t('hero.title')}`}
+        description={t('home.metaDesc')}
+        jsonLd={[organizationLd, websiteLd]}
+      />
       {/* ── HERO ── */}
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -257,12 +260,12 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-xl md:text-2xl font-bold text-navy">{t('home.latestListings')}</h2>
-            <button
-              onClick={() => navigate('/listings')}
+            <Link
+              to="/listings"
               className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1 font-medium"
             >
               {t('home.viewAll')} <ArrowRight size={15} />
-            </button>
+            </Link>
           </div>
 
           {loadingListings ? (
@@ -306,7 +309,7 @@ export default function Home() {
               onClick={() => setShowAllCats(v => !v)}
               className="text-blue-600 text-sm font-semibold hover:underline"
             >
-              {showAllCats ? 'Azalt ←' : t('home.viewAll') + ' →'}
+              {showAllCats ? t('home.showLess') + ' ←' : t('home.viewAll') + ' →'}
             </button>
           </div>
           {(() => {
@@ -318,9 +321,9 @@ export default function Home() {
               const Icon = ICON_MAP[cat.icon]
               const color = CAT_COLORS[cat.id] || 'bg-gray-50 text-gray-600 border-gray-100'
               return (
-                <button
+                <Link
                   key={cat.id}
-                  onClick={() => navigate(`/listings?category=${cat.id}`)}
+                  to={categoryPath(cat.id)}
                   className={`flex flex-col items-center gap-1 sm:gap-2 p-3 sm:p-4 rounded-xl border hover:border-blue-400 hover:shadow-sm transition-all duration-150 ${color}`}
                 >
                   {Icon && (
@@ -329,7 +332,7 @@ export default function Home() {
                     </div>
                   )}
                   <p className="text-[10px] sm:text-xs text-center text-gray-600 mt-1 leading-tight line-clamp-2">{catalogLabel(cat, 'cat')}</p>
-                </button>
+                </Link>
               )
             })}
           </div>

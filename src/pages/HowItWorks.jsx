@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { UserPlus, ClipboardList, MessageCircle, ChevronDown, ChevronUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -53,7 +53,7 @@ export default function HowItWorks() {
 
   return (
     <div>
-      <Helmet><title>{t('howItWorks.title')} — HorecaHub</title></Helmet>
+      <Seo path="/how-it-works" title={`${t('howItWorks.title')} — HorecaHub`} description={t('howItWorks.subtitle')} />
       {/* Hero */}
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-4 text-center">

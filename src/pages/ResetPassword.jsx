@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../supabaseClient'
 
@@ -63,7 +63,7 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <Helmet><title>{t('password.resetMeta')} — HorecaHub</title></Helmet>
+      <Seo path="/reset-password" title={`${t('password.resetMeta')} — HorecaHub`} noindex />
       <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200 p-8">
         <h1 className="text-2xl font-bold text-navy mb-6">{t('password.resetTitle')}</h1>
         {success ? (

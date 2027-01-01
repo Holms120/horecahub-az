@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import Seo, { metaText } from '../components/Seo'
 import { MapPin, Phone, ShieldCheck, Package, Calendar, Pencil, Heart, Tag, Eye } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { normalizeListing } from '../lib/normalize'
 import ListingCard from '../components/ListingCard'
 import { useTranslation } from 'react-i18next'
+import { getInitialData } from '../lib/initialData'
+import { breadcrumbLd, itemListLd } from '../lib/schema'
+import { listingPath } from '../lib/urls'
 
 export default function Profile() {
   const { t } = useTranslation()
@@ -32,17 +35,18 @@ export default function Profile() {
     searchParams.get('tab') === 'favorites' ? 'favorites' : 'listings'
   )
 
-  const [profile, setProfile]     = useState(null)
-  const [listings, setListings]   = useState([])
+  const [initial] = useState(() => getInitialData(`profile:${id}`))
+  const [profile, setProfile]     = useState(initial?.profile || null)
+  const [listings, setListings]   = useState(initial?.listings || [])
   const [viewCounts, setViewCounts] = useState({})
   const [favorites, setFavorites] = useState([])
-  const [loading, setLoading]     = useState(true)
+  const [loading, setLoading]     = useState(!initial)
   const [favLoading, setFavLoading] = useState(false)
   const [error, setError]         = useState('')
 
   useEffect(() => {
     async function load() {
-      setLoading(true)
+      if (profile?.id !== id) setLoading(true)
       const [pRes, lRes] = await Promise.all([
         supabase.from('profiles').select('id, full_name, company_name, phone, city, account_type, logo_url, description, created_at, supplier_categories, phone2').eq('id', id).single(),
         supabase
@@ -53,8 +57,11 @@ export default function Profile() {
           .order('created_at', { ascending: false }),
       ])
 
-      if (pRes.error) setError('not_found')
-      else setProfile(pRes.data)
+      // Only a row known to be missing may be marked noindex; a failed request
+      // on a page that is already showing its data changes nothing.
+      if (!pRes.error) { setProfile(pRes.data); setError('') }
+      else if (['PGRST116', '22P02'].includes(pRes.error.code)) setError('not_found')
+      else if (profile?.id !== id) setError('failed')
 
       const normalizedListings = (lRes.data || []).map(normalizeListing)
       if (!lRes.error) setListings(normalizedListings)
@@ -110,6 +117,7 @@ export default function Profile() {
   if (error || !profile) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+        {error === 'not_found' && <Seo path={`/profile/${id}`} title={`${t('profile.notFound')} — HorecaHub`} noindex />}
         <div className="text-6xl mb-4">😕</div>
         <h2 className="text-xl font-bold text-navy mb-2">{t('profile.notFound')}</h2>
         <p className="text-gray-500 mb-6">{t('profile.notFoundDesc')}</p>
@@ -121,23 +129,40 @@ export default function Profile() {
   }
 
   const displayName = profile.full_name || profile.company_name || t('common.unknownUser')
-  const initial     = displayName.charAt(0).toUpperCase()
+  const initialLetter = displayName.charAt(0).toUpperCase()
+  // People search for a supplier by company name, which may differ from the
+  // contact person shown on the page.
+  const seoName = profile.account_type === 'supplier' && profile.company_name && profile.company_name !== displayName
+    ? `${profile.company_name} (${displayName})`
+    : displayName
   const memberYear  = profile.created_at ? new Date(profile.created_at).getFullYear() : ''
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Helmet>
-        <title>{`${profile.full_name || profile.company_name || 'Profil'} — HorecaHub`}</title>
-        <meta property="og:title" content={`${profile.full_name || profile.company_name || 'Profil'} — HorecaHub.az`} />
-        <meta property="og:url" content={`https://horecahub.az/profile/${profile.id}`} />
-      </Helmet>
+      <Seo
+        path={`/profile/${profile.id}`}
+        title={`${seoName} — HorecaHub`}
+        description={metaText(profile.description) || [seoName, profile.city].filter(Boolean).join(', ')}
+        image={profile.logo_url}
+        type="profile"
+        noindex={profile.account_type !== 'supplier' || (!listings.length && !profile.description)}
+        jsonLd={[
+          breadcrumbLd([
+            [t('home.breadcrumb'), '/'],
+            [t('suppliers.title'), '/suppliers'],
+            [seoName, `/profile/${profile.id}`],
+          ]),
+          itemListLd(listings.filter(l => l.status === 'active').slice(0, 50)
+            .map(l => ({ path: listingPath(l), name: l.title }))),
+        ]}
+      />
       {/* Header card */}
       <div className="bg-white border border-gray-200 rounded-2xl p-8 mb-8">
         <div className="flex flex-col sm:flex-row items-start gap-6">
           <div className="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-2xl flex-shrink-0 overflow-hidden border-2 border-gray-100">
             {profile.logo_url
               ? <img src={profile.logo_url} alt={displayName} className="w-full h-full object-cover" />
-              : initial
+              : initialLetter
             }
           </div>
 

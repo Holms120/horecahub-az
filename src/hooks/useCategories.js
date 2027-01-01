@@ -7,6 +7,24 @@ let cache = null
 let inflight = null
 const listeners = new Set()
 
+function buildCache(categories, subcategories) {
+  const subMap = {}
+  const subById = {}
+  const catById = {}
+  for (const cat of categories) catById[cat.id] = cat
+  for (const sub of subcategories) {
+    if (!subMap[sub.category_id]) subMap[sub.category_id] = []
+    subMap[sub.category_id].push(sub)
+    subById[sub.id] = sub
+  }
+  return { categories, subcategories: subMap, catById, subById }
+}
+
+// Fills the cache with rows the server already fetched.
+export function seedCategories(rows) {
+  if (rows) cache = buildCache(rows.categories, rows.subcategories)
+}
+
 function fetchAll() {
   if (!inflight) {
     inflight = (async () => {
@@ -15,17 +33,7 @@ function fetchAll() {
         supabase.from('subcategories').select('*').eq('is_active', true).order('sort_order'),
       ])
 
-      const subMap = {}
-      const subById = {}
-      const catById = {}
-      for (const cat of (cats || [])) catById[cat.id] = cat
-      for (const sub of (subs || [])) {
-        if (!subMap[sub.category_id]) subMap[sub.category_id] = []
-        subMap[sub.category_id].push(sub)
-        subById[sub.id] = sub
-      }
-
-      cache = { categories: cats || [], subcategories: subMap, catById, subById }
+      cache = buildCache(cats || [], subs || [])
       inflight = null
       for (const notify of listeners) notify(cache)
       return cache
