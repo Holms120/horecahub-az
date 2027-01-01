@@ -5,8 +5,8 @@ import { Menu, X, Plus, Search, LogOut, User, MessageSquare, Pencil, Heart, Chev
 import Logo from './Logo'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from 'react-i18next'
-import i18n from '../i18n/index.js'
-import { storageSet } from '../lib/safeStorage'
+import { switchLanguage } from '../lib/language'
+import { categoryPath } from '../lib/urls'
 
 const EMAIL_LIKE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -38,7 +38,7 @@ export function getNavbarDisplayName(user, profile = null) {
 }
 
 export default function Navbar() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { user, profile, signOut } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen]             = useState(false)
@@ -135,7 +135,7 @@ export default function Navbar() {
               {equipmentOpen && (
                 <div className="absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-50">
                   {EQUIPMENT_ITEMS.map(item => (
-                    <Link key={item.id} to={`/listings?category=${item.id}`}
+                    <Link key={item.id} to={categoryPath(item.id)}
                       onClick={() => setEquipmentOpen(false)}
                       className="block px-4 py-2.5 text-sm text-navy hover:bg-gray-50 transition-colors">
                       {t(item.key)}
@@ -146,7 +146,7 @@ export default function Navbar() {
             </div>
 
             {/* Kadrlar */}
-            <Link to="/listings?category=staff"
+            <Link to={categoryPath('staff')}
               className="text-sm font-medium text-gray-600 hover:text-navy transition-colors duration-150 whitespace-nowrap">
               {t('nav.staff')}
             </Link>
@@ -162,7 +162,7 @@ export default function Navbar() {
               {servicesOpen && (
                 <div className="absolute top-full left-0 mt-1 w-52 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-50">
                   {SERVICES_ITEMS.map(item => (
-                    <Link key={item.id} to={item.href || `/listings?category=${item.id}`}
+                    <Link key={item.id} to={item.href || categoryPath(item.id)}
                       onClick={() => setServicesOpen(false)}
                       className="block px-4 py-2.5 text-sm text-navy hover:bg-gray-50 transition-colors">
                       {t(item.key)}
@@ -195,7 +195,7 @@ export default function Navbar() {
                 {['az', 'ru', 'en'].map(lang => (
                   <button
                     key={lang}
-                    onClick={() => { i18n.changeLanguage(lang); storageSet('lang', lang) }}
+                    onClick={() => switchLanguage(lang)}
                     className={`px-2 py-1 rounded transition-colors ${i18n.language === lang ? 'text-blue-600 font-bold' : 'text-gray-400 hover:text-navy'}`}
                   >
                     {lang.toUpperCase()}
@@ -326,7 +326,7 @@ export default function Navbar() {
             {['az', 'ru', 'en'].map(lang => (
               <button
                 key={lang}
-                onClick={() => { i18n.changeLanguage(lang); storageSet('lang', lang) }}
+                onClick={() => switchLanguage(lang)}
                 className={`px-2 py-1 rounded transition-colors ${i18n.language === lang ? 'text-blue-600 font-bold' : 'text-gray-400 hover:text-navy'}`}
               >
                 {lang.toUpperCase()}
@@ -346,7 +346,7 @@ export default function Navbar() {
             {mobileEquipmentOpen && (
               <div className="pl-4 space-y-0.5">
                 {EQUIPMENT_ITEMS.map(item => (
-                  <Link key={item.id} to={`/listings?category=${item.id}`}
+                  <Link key={item.id} to={categoryPath(item.id)}
                     onClick={() => { setMenuOpen(false); setMobileEquipmentOpen(false) }}
                     className="block py-2 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
                     {t(item.key)}
@@ -357,7 +357,7 @@ export default function Navbar() {
           </div>
 
           {/* Kadrlar */}
-          <Link to="/listings?category=staff" onClick={() => setMenuOpen(false)}
+          <Link to={categoryPath('staff')} onClick={() => setMenuOpen(false)}
             className="block py-2.5 px-2 text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
             {t('nav.staff')}
           </Link>
@@ -374,7 +374,7 @@ export default function Navbar() {
             {mobileServicesOpen && (
               <div className="pl-4 space-y-0.5">
                 {SERVICES_ITEMS.map(item => (
-                  <Link key={item.id} to={item.href || `/listings?category=${item.id}`}
+                  <Link key={item.id} to={item.href || categoryPath(item.id)}
                     onClick={() => { setMenuOpen(false); setMobileServicesOpen(false) }}
                     className="block py-2 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
                     {t(item.key)}

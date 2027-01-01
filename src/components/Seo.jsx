@@ -1,37 +1,33 @@
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { useTranslation } from 'react-i18next'
+import { seoTags } from '../lib/seoTags'
+import { collectSeo } from '../lib/seoCollector'
 
-const SITE = 'https://horecahub.az'
+export { metaText } from '../lib/seoTags'
 
-// Collapses whitespace and cuts at a word boundary, for use in meta descriptions.
-export function metaText(text, max = 155) {
-  const clean = (text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
-  if (clean.length <= max) return clean
-  return `${clean.slice(0, max).replace(/\s+\S*$/, '')}…`
-}
+// Head tags for a page. See seoTags() for the accepted props.
+export default function Seo(props) {
+  const { i18n } = useTranslation()
+  const tags = seoTags({ ...props, lang: i18n.language })
 
-// `path` is the page's own clean path: no query string, so filtered and
-// searched variants of /listings all point at /listings.
-export default function Seo({ title, description, path, image, type = 'website', noindex = false }) {
-  const url = `${SITE}${path}`
-
-  // index.html ships generic tags for crawlers that do not run JavaScript
-  // (WhatsApp, Facebook). React does not replace them, so drop them here or
-  // the page ends up with two descriptions and two sets of og: tags.
+  // The HTML arrives with the same tags already in it, for crawlers that do
+  // not run JavaScript. React does not adopt them, so drop them here or the
+  // page ends up with two descriptions and two canonicals.
   useEffect(() => {
     document.head.querySelectorAll('[data-seo-fallback]').forEach(el => el.remove())
   }, [])
 
+  if (import.meta.env.SSR) {
+    collectSeo(tags)
+    return null
+  }
+
   return (
     <Helmet>
-      <title>{title}</title>
-      {description && <meta name="description" content={description} />}
-      {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={url} />
-      <meta property="og:title" content={title} />
-      {description && <meta property="og:description" content={description} />}
-      <meta property="og:image" content={image || `${SITE}/og-image.png`} />
+      {tags.map(({ tag: Tag, attrs, text }, i) =>
+        text === undefined ? <Tag key={i} {...attrs} /> : <Tag key={i} {...attrs}>{text}</Tag>
+      )}
     </Helmet>
   )
 }

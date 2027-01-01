@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, matchPath, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
@@ -10,26 +10,70 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
-const Listings     = lazy(() => import('./pages/Listings'))
-const ListingDetail = lazy(() => import('./pages/ListingDetail'))
-const AddListing   = lazy(() => import('./pages/AddListing'))
-const Profile      = lazy(() => import('./pages/Profile'))
-const Messages     = lazy(() => import('./pages/Messages'))
-const EditProfile  = lazy(() => import('./pages/EditProfile'))
-const EditListing  = lazy(() => import('./pages/EditListing'))
-const TermsOfService = lazy(() => import('./pages/TermsOfService'))
-const PrivacyPolicy  = lazy(() => import('./pages/PrivacyPolicy'))
-const HowItWorks   = lazy(() => import('./pages/HowItWorks'))
-const About        = lazy(() => import('./pages/About'))
-const Contact      = lazy(() => import('./pages/Contact'))
-const ComingSoon   = lazy(() => import('./pages/ComingSoon'))
-const NotFound     = lazy(() => import('./pages/NotFound'))
-const Admin        = lazy(() => import('./pages/Admin'))
-const Blog         = lazy(() => import('./pages/Blog'))
-const BlogPost     = lazy(() => import('./pages/BlogPost'))
-const Suppliers      = lazy(() => import('./pages/Suppliers'))
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
-const ResetPassword  = lazy(() => import('./pages/ResetPassword'))
+// A lazy page that can also be loaded ahead of time. Once preloaded it renders
+// synchronously: the server needs that, and in the browser it means the HTML
+// that came from the server is never replaced by a spinner.
+function page(load) {
+  const Lazy = lazy(load)
+  let Loaded = null
+  function Page() { return Loaded ? <Loaded /> : <Lazy /> }
+  Page.preload = async () => { Loaded = (await load()).default }
+  return Page
+}
+
+const Listings       = page(() => import('./pages/Listings'))
+const ListingDetail  = page(() => import('./pages/ListingDetail'))
+const AddListing     = page(() => import('./pages/AddListing'))
+const Profile        = page(() => import('./pages/Profile'))
+const Messages       = page(() => import('./pages/Messages'))
+const EditProfile    = page(() => import('./pages/EditProfile'))
+const EditListing    = page(() => import('./pages/EditListing'))
+const TermsOfService = page(() => import('./pages/TermsOfService'))
+const PrivacyPolicy  = page(() => import('./pages/PrivacyPolicy'))
+const HowItWorks     = page(() => import('./pages/HowItWorks'))
+const About          = page(() => import('./pages/About'))
+const Contact        = page(() => import('./pages/Contact'))
+const ComingSoon     = page(() => import('./pages/ComingSoon'))
+const NotFound       = page(() => import('./pages/NotFound'))
+const Admin          = page(() => import('./pages/Admin'))
+const Blog           = page(() => import('./pages/Blog'))
+const BlogPost       = page(() => import('./pages/BlogPost'))
+const Suppliers      = page(() => import('./pages/Suppliers'))
+const ForgotPassword = page(() => import('./pages/ForgotPassword'))
+const ResetPassword  = page(() => import('./pages/ResetPassword'))
+
+const ROUTES = [
+  ['/',                  Home],
+  ['/listings',          Listings],
+  ['/kateqoriya/:slug',  Listings],
+  ['/listings/:id',      ListingDetail],
+  ['/sell',              AddListing],
+  ['/login',             Login],
+  ['/register',          Register],
+  ['/forgot-password',   ForgotPassword],
+  ['/reset-password',    ResetPassword],
+  ['/profile/:id',       Profile],
+  ['/messages',          Messages],
+  ['/edit-profile',      EditProfile],
+  ['/listings/:id/edit', EditListing],
+  ['/terms',             TermsOfService],
+  ['/privacy',           PrivacyPolicy],
+  ['/how-it-works',      HowItWorks],
+  ['/about',             About],
+  ['/contact',           Contact],
+  ['/blog',              Blog],
+  ['/blog/:id',          BlogPost],
+  ['/suppliers',         Suppliers],
+  ['/careers',           ComingSoon],
+  ['/partners',          ComingSoon],
+  ['*',                  NotFound],
+]
+
+// Loads the code of the page at `path` (no language prefix) before rendering.
+export async function preloadRoute(path) {
+  const match = ROUTES.find(([pattern]) => matchPath(pattern, path))
+  await match?.[1].preload?.()
+}
 
 function PageSpinner() {
   return (
@@ -59,30 +103,8 @@ function Layout() {
           <ErrorBoundary>
           <Suspense fallback={<PageSpinner />}>
             <Routes>
-              <Route path="/"             element={<Home />} />
-              <Route path="/listings"     element={<Listings />} />
-              <Route path="/listings/:id" element={<ListingDetail />} />
-              <Route path="/sell"         element={<AddListing />} />
-              <Route path="/login"            element={<Login />} />
-              <Route path="/register"         element={<Register />} />
-              <Route path="/forgot-password"  element={<ForgotPassword />} />
-              <Route path="/reset-password"   element={<ResetPassword />} />
-              <Route path="/profile/:id"  element={<Profile />} />
-              <Route path="/messages"     element={<Messages />} />
-              <Route path="/edit-profile"      element={<EditProfile />} />
-              <Route path="/listings/:id/edit" element={<EditListing />} />
-              <Route path="/terms"        element={<TermsOfService />} />
-              <Route path="/privacy"      element={<PrivacyPolicy />} />
-              <Route path="/how-it-works" element={<HowItWorks />} />
-              <Route path="/about"        element={<About />} />
-              <Route path="/contact"      element={<Contact />} />
-              <Route path="/blog"         element={<Blog />} />
-              <Route path="/blog/:id"     element={<BlogPost />} />
-              <Route path="/suppliers"    element={<Suppliers />} />
-              <Route path="/careers"      element={<ComingSoon />} />
-              <Route path="/partners"     element={<ComingSoon />} />
-              <Route path="/faq"          element={<Navigate to="/how-it-works" replace />} />
-              <Route path="*"             element={<NotFound />} />
+              {ROUTES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
+              <Route path="/faq" element={<Navigate to="/how-it-works" replace />} />
             </Routes>
           </Suspense>
           </ErrorBoundary>
@@ -94,20 +116,33 @@ function Layout() {
   )
 }
 
-export default function App() {
+export function preloadAllRoutes() {
+  return Promise.all(ROUTES.map(([, Page]) => Page.preload?.()))
+}
+
+// Everything below the router; the server wraps it in a StaticRouter instead.
+export function AppShell() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ScrollToTop />
-        <ErrorBoundary>
-          <Suspense fallback={<PageSpinner />}>
-            <Routes>
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/*"     element={<Layout />} />
-            </Routes>
-          </Suspense>
-        </ErrorBoundary>
-      </AuthProvider>
+    <AuthProvider>
+      <ScrollToTop />
+      <ErrorBoundary>
+        <Suspense fallback={<PageSpinner />}>
+          <Routes>
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/*"     element={<Layout />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    </AuthProvider>
+  )
+}
+
+// `basename` is the language prefix ('', '/ru', '/en'): with it every <Link>
+// and navigate() in the app stays inside the current language.
+export default function App({ basename }) {
+  return (
+    <BrowserRouter basename={basename || undefined}>
+      <AppShell />
     </BrowserRouter>
   )
 }

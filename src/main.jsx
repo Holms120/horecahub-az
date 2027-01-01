@@ -7,22 +7,41 @@ Sentry.init({
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HelmetProvider } from 'react-helmet-async'
+import '@fontsource-variable/inter/index.css'
 import './index.css'
 import './i18n/index.js'
-import App from './App.jsx'
+import App, { preloadRoute } from './App.jsx'
+import { splitLang } from './lib/urls'
+import { setInitialData } from './lib/initialData'
+import { seedCategories } from './hooks/useCategories'
 
 // Last-resort guard: anything that throws before/while React mounts leaves an
 // empty #root and a blank page that <ErrorBoundary> can never catch, because
 // React is not running yet. Show something the user can act on, and report it.
-try {
+async function start() {
+  const { prefix, path } = splitLang(window.location.pathname)
+
+  const json = document.getElementById('__DATA__')?.textContent
+  if (json) {
+    const data = JSON.parse(json)
+    setInitialData(data)
+    seedCategories(data.categories)
+  }
+
+  // The server's HTML stays on screen until the page's own code is here. If
+  // that download fails, render anyway: <ErrorBoundary> handles stale chunks.
+  await preloadRoute(path).catch(() => {})
+
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <HelmetProvider>
-        <App />
+        <App basename={prefix} />
       </HelmetProvider>
     </StrictMode>,
   )
-} catch (e) {
+}
+
+start().catch(e => {
   Sentry.captureException(e)
   const root = document.getElementById('root')
   if (root) {
@@ -33,4 +52,4 @@ try {
       'border:0;border-radius:.75rem;background:#2563eb;color:#fff;font-weight:600">Yenilə</button>' +
       '</div>'
   }
-}
+})

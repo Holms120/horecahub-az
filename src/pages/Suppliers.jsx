@@ -4,21 +4,23 @@ import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Package } from 'lucide-react'
 import { supabase } from '../supabaseClient'
+import { getInitialData } from '../lib/initialData'
+import { itemListLd } from '../lib/schema'
 
 export default function Suppliers() {
   const { t } = useTranslation()
-  const [suppliers, setSuppliers] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [suppliers, setSuppliers] = useState(() => getInitialData('suppliers') || [])
+  const [loading, setLoading] = useState(!suppliers.length)
 
   useEffect(() => {
     async function load() {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('profiles')
         .select('id, full_name, company_name, city, logo_url, description, supplier_categories, created_at')
         .eq('account_type', 'supplier')
         .eq('is_blocked', false)
         .order('created_at', { ascending: false })
-      setSuppliers(data || [])
+      if (!error) setSuppliers(data || [])
       setLoading(false)
     }
     load()
@@ -26,7 +28,8 @@ export default function Suppliers() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Seo path="/suppliers" title={t('suppliers.metaTitle')} description={t('suppliers.metaDesc')} />
+      <Seo path="/suppliers" title={t('suppliers.metaTitle')} description={t('suppliers.metaDesc')}
+        jsonLd={itemListLd(suppliers.map(s => ({ path: `/profile/${s.id}`, name: s.company_name || s.full_name })))} />
 
       <section className="bg-gradient-to-br from-navy to-blue-700 text-white py-12">
         <div className="max-w-5xl mx-auto px-4 text-center">
@@ -55,12 +58,12 @@ export default function Suppliers() {
                 <div className="flex items-center gap-4 mb-3">
                   <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xl overflow-hidden flex-shrink-0 border border-gray-200">
                     {s.logo_url
-                      ? <img src={s.logo_url} alt={s.company_name} className="w-full h-full object-cover" />
+                      ? <img src={s.logo_url} alt={s.company_name || s.full_name || ''} loading="lazy" decoding="async" width="56" height="56" className="w-full h-full object-cover" />
                       : (s.company_name || s.full_name || 'T').charAt(0).toUpperCase()
                     }
                   </div>
                   <div>
-                    <p className="font-bold text-navy text-sm leading-tight">{s.company_name || s.full_name}</p>
+                    <h2 className="font-bold text-navy text-sm leading-tight">{s.company_name || s.full_name}</h2>
                     {s.city && (
                       <p className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
                         <MapPin size={11} /> {s.city}

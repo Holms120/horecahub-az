@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Seo from '../components/Seo'
+import { itemListLd } from '../lib/schema'
 
-const POSTS = [
+export const POSTS = [
   {
     id: 'azerbaycan-horeca-bazari-2025',
     title: {
@@ -15,6 +16,7 @@ const POSTS = [
       ru: 'Оборот общественного питания приближается к 2 млрд манат, сектор растёт на 13% в год. Полная картина рынка — цифры, тенденции, возможности.',
       en: 'Food service turnover approaches 2 billion manats, the sector grows 13% per year. The full market picture — figures, trends, opportunities.',
     },
+    isoDate: '2026-06-25',
     date: {
       az: '25 İyun 2026',
       ru: '25 июня 2026',
@@ -43,6 +45,7 @@ const POSTS = [
       ru: 'Coffee shop: 30 000–60 000 AZN, среднее кафе: 80 000–150 000 AZN. Полная структура расходов, юридические шаги, самые частые ошибки.',
       en: 'Coffee shop: 30,000–60,000 AZN, medium café: 80,000–150,000 AZN. Full cost breakdown, legal steps, and the most common mistakes.',
     },
+    isoDate: '2026-06-25',
     date: {
       az: '25 İyun 2026',
       ru: '25 июня 2026',
@@ -71,6 +74,7 @@ const POSTS = [
       ru: 'Главная проблема каждого владельца ресторана в Азербайджане. Структурные причины кадрового кризиса и практические решения.',
       en: "Every restaurant owner's biggest problem in Azerbaijan. The structural causes of the staffing crisis and practical solutions.",
     },
+    isoDate: '2026-06-25',
     date: {
       az: '25 İyun 2026',
       ru: '25 июня 2026',
@@ -105,7 +109,8 @@ export default function Blog() {
       <Seo
         path="/blog"
         title="Blog — HorecaHub.az"
-        description="Azərbaycan HoReCa sektoru haqqında analitik məqalələr, bazar rəqəmləri və praktiki məsləhətlər."
+        description={t('blog.metaDesc')}
+        jsonLd={itemListLd(POSTS.map(p => ({ path: `/blog/${p.id}`, name: p.title[lang] })), lang)}
       />
       <div className="max-w-4xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-[#0A2342] mb-2">Blog</h1>

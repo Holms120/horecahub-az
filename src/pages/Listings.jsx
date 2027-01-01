@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
-import Seo from '../components/Seo'
+import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
+import Seo, { metaText } from '../components/Seo'
+import NotFound from './NotFound'
 import { SlidersHorizontal, X, ChevronDown, Search, AlertCircle } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { normalizeListing } from '../lib/normalize'
@@ -9,6 +10,12 @@ import ListingCard from '../components/ListingCard'
 import FilterSidebar from '../components/FilterSidebar'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from 'react-i18next'
+import { useCategories } from '../hooks/useCategories'
+import { catalogLabel } from '../lib/catalogLabel'
+import { getInitialData } from '../lib/initialData'
+import { categorySeo } from '../data/categorySeo'
+import { breadcrumbLd, itemListLd } from '../lib/schema'
+import { categoryIdFromSlug, categoryPath, listingPath, MIN_CATEGORY_LISTINGS } from '../lib/urls'
 
 const EMPTY_FILTERS = {
   category: '', priceMin: '', priceMax: '',
@@ -28,19 +35,33 @@ export default function Listings() {
 
   const { user } = useAuth()
   const [searchParams] = useSearchParams()
-  const [listings, setListings]         = useState([])
+  const { slug } = useParams()
+  const { catById, loading: catsLoading } = useCategories()
+
+  // The category is part of the URL (/kateqoriya/…). Old ?category= links
+  // still work; the server redirects them.
+  const urlCategory = slug ? categoryIdFromSlug(slug) : (searchParams.get('category') || '')
+  const urlQuery    = searchParams.get('q') || ''
+  const urlSeller   = searchParams.get('seller_type') || ''
+
+  // First page as fetched by the server, if this is the page it rendered.
+  const [initial] = useState(() =>
+    urlQuery || urlSeller ? null : getInitialData(`listings:${urlCategory}`))
+  const skipSpinner = useRef(!!initial)
+
+  const [listings, setListings]         = useState(initial?.listings || [])
   const [viewCounts, setViewCounts]     = useState({})
   const [favIds, setFavIds]             = useState(() => new Set())
-  const [totalCount, setTotalCount]     = useState(0)
-  const [loading, setLoading]           = useState(true)
+  const [totalCount, setTotalCount]     = useState(initial?.count || 0)
+  const [loading, setLoading]           = useState(!initial)
   const [fetchError, setFetchError]     = useState('')
   const [filters, setFilters]           = useState({
     ...EMPTY_FILTERS,
-    category: searchParams.get('category') || '',
+    category: urlCategory,
   })
   const [sort, setSort]               = useState('newest')
-  const [query, setQuery]             = useState(searchParams.get('q') || '')
-  const [sellerType, setSellerType]   = useState(searchParams.get('seller_type') || '')
+  const [query, setQuery]             = useState(urlQuery)
+  const [sellerType, setSellerType]   = useState(urlSeller)
   const [drawerOpen, setDrawerOpen]   = useState(false)
   const [page, setPage]               = useState(1)
   const [staffTab, setStaffTab]       = useState('cv')
@@ -79,7 +100,15 @@ export default function Listings() {
 
   function handleSuggestionClick(suggestion) {
     setShowSuggestions(false)
-    navigate(`/listings/${suggestion.id}`)
+    navigate(listingPath(suggestion))
+  }
+
+  // Picking a category in the sidebar moves to that category's own page.
+  function handleFilters(next) {
+    setFilters(next)
+    if (next.category !== filters.category) {
+      navigate(next.category ? categoryPath(next.category) : '/listings')
+    }
   }
 
   const fetchListings = useCallback(async () => {
@@ -87,7 +116,8 @@ export default function Listings() {
     // fire overlapping requests, and a slower earlier one must not clobber
     // the latest result.
     const reqId = ++reqIdRef.current
-    setLoading(true)
+    if (!skipSpinner.current) setLoading(true)
+    skipSpinner.current = false
     setFetchError('')
 
     let q = supabase
@@ -170,10 +200,10 @@ export default function Listings() {
   }, [listings, user])
 
   useEffect(() => {
-    setFilters(f => ({ ...f, category: searchParams.get('category') || '' }))
-    setQuery(searchParams.get('q') || '')
-    setSellerType(searchParams.get('seller_type') || '')
-  }, [searchParams])
+    setFilters(f => (f.category === urlCategory ? f : { ...f, category: urlCategory, subcategories: [] }))
+  }, [urlCategory])
+  useEffect(() => { setQuery(urlQuery) }, [urlQuery])
+  useEffect(() => { setSellerType(urlSeller) }, [urlSeller])
 
   useEffect(() => { setPage(1) }, [filters, query, staffTab, sort])
 
@@ -183,13 +213,57 @@ export default function Listings() {
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE)
 
-  function clearFilters() { setFilters(EMPTY_FILTERS); setQuery(''); setStaffTab('cv') }
+  function clearFilters() {
+    setQuery('')
+    setStaffTab('cv')
+    handleFilters(EMPTY_FILTERS)
+  }
+
+  // ── Page heading and SEO ──
+  const categoryRow  = slug ? catById[urlCategory] : null
+  const categoryName = categoryRow ? catalogLabel(categoryRow, 'cat') : ''
+  const unknownCategory = !!slug && !catsLoading && !categoryRow
+  const seo = slug ? categorySeo(urlCategory, i18n.language) : null
+  const heading = categoryName || t('listings.heading')
+  const intro = slug
+    ? (seo?.intro || t('listings.categoryIntro', { category: categoryName }))
+    : t('listings.intro')
+  const seoPath = slug ? categoryPath(urlCategory) : '/listings'
+  const seoTitle = slug
+    ? `${seo?.title || t('listings.categoryTitle', { category: categoryName })} | HorecaHub`
+    : t('listings.title')
+  // Totals known from the server, for the page it rendered. Without them
+  // nothing is marked noindex.
+  const totals = initial?.category === urlCategory ? initial : null
+  const isThin = !!slug && totals?.categoryTotal < MIN_CATEGORY_LISTINGS
+
+  if (unknownCategory) return <NotFound />
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Seo path="/listings" title={t('listings.title')} description={t('listings.metaDesc')} />
+      {(!slug || categoryRow) && (
+        <Seo
+          path={seoPath}
+          title={seoTitle}
+          description={slug
+            ? metaText(intro)
+            : totals?.count
+              ? t('listings.metaDescCount', { count: totals.count })
+              : t('listings.metaDesc')}
+          noindex={isThin}
+          jsonLd={[
+            slug && breadcrumbLd([
+              [t('home.breadcrumb'), '/'],
+              [t('listings.heading'), '/listings'],
+              [categoryName, seoPath],
+            ], i18n.language),
+            itemListLd(listings.map(l => ({ path: listingPath(l), name: l.title }))),
+          ]}
+        />
+      )}
 
-      <h1 className="text-2xl font-bold text-navy mb-4">{t('listings.heading')}</h1>
+      <h1 className="text-2xl font-bold text-navy mb-2">{heading}</h1>
+      <p className="text-sm text-gray-500 leading-relaxed max-w-3xl mb-5">{intro}</p>
 
       {fetchError && (
         <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-sm text-red-700">
@@ -238,7 +312,7 @@ export default function Listings() {
       </div>
 
       {/* Staff tabs */}
-      {(filters.category === 'staff' || searchParams.get('category') === 'staff') && (
+      {filters.category === 'staff' && (
         <div className="flex gap-2 mb-4">
           {[
             { value: 'cv',      label: t('listings.cvs') },
@@ -264,7 +338,7 @@ export default function Listings() {
         {/* Desktop sidebar */}
         <div className="hidden lg:block w-72 flex-shrink-0">
           <div className="sticky top-24 bg-white border border-gray-200 rounded-2xl p-5">
-            <FilterSidebar filters={filters} onChange={setFilters} onClear={clearFilters} />
+            <FilterSidebar filters={filters} onChange={handleFilters} onClear={clearFilters} />
           </div>
         </div>
 
@@ -278,19 +352,19 @@ export default function Listings() {
             totalCount === 0 && !query && !filters.category && !filters.city ? (
               <div className="text-center py-20">
                 <div className="text-6xl mb-4">🏪</div>
-                <h3 className="text-lg font-semibold text-navy mb-2">{t('listings.noListings')}</h3>
+                <h2 className="text-lg font-semibold text-navy mb-2">{t('listings.noListings')}</h2>
                 <p className="text-gray-500 text-sm mb-6">
                   {t('listings.beFirst')}
                 </p>
-                <a href="/sell"
+                <Link to="/sell"
                   className="inline-block px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700">
                   {t('listings.postListing')}
-                </a>
+                </Link>
               </div>
             ) : (
               <div className="text-center py-20">
                 <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-lg font-semibold text-navy mb-2">{t('listings.noResults')}</h3>
+                <h2 className="text-lg font-semibold text-navy mb-2">{t('listings.noResults')}</h2>
                 <p className="text-gray-500 text-sm mb-6">{t('listings.tryFilters')}</p>
                 <button onClick={clearFilters}
                   className="px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700">
@@ -348,7 +422,7 @@ export default function Listings() {
               </button>
             </div>
             <div className="p-4">
-              <FilterSidebar filters={filters} onChange={setFilters} onClear={clearFilters} />
+              <FilterSidebar filters={filters} onChange={handleFilters} onClear={clearFilters} />
               <button onClick={() => setDrawerOpen(false)}
                 className="w-full mt-4 py-3 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700">
                 {t('listings.apply')} ({totalCount})

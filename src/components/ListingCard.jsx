@@ -8,6 +8,7 @@ import { useRelativeTime } from '../hooks/useRelativeTime'
 import { isNewListing } from '../lib/time'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
+import { listingPath } from '../lib/urls'
 
 const PAYMENT_BADGE  = {
   cash:   'bg-blue-50 text-blue-700',
@@ -115,7 +116,7 @@ export default function ListingCard({ listing, viewCount: viewCountProp, favorit
 
   return (
     <Link
-      to={`/listings/${id}`}
+      to={listingPath(listing)}
       className="group block bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
     >
       <div className="relative aspect-square overflow-hidden bg-gray-100">
@@ -124,6 +125,9 @@ export default function ListingCard({ listing, viewCount: viewCountProp, favorit
           alt={title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
+          decoding="async"
+          width="400"
+          height="400"
         />
         {isNew ? (
           <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-semibold bg-green-500 text-white">

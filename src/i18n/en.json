@@ -59,12 +59,15 @@
     "trust4_desc": "Your data is protected with SSL",
     "cta_title": "Post a listing for free",
     "cta_desc": "Live in 5 minutes. Registration is free.",
-    "cta_btn": "Post listing"
+    "cta_btn": "Post listing",
+    "metaDesc": "Azerbaijan's first marketplace for the HoReCa sector: equipment, staff and suppliers. Direct contact, no middlemen. Free registration.",
+    "breadcrumb": "Home",
+    "showLess": "Show less"
   },
   "listings": {
     "heading": "HoReCa listings",
     "title": "Listings — HorecaHub",
-    "metaDesc": "HoReCa equipment, staff and supplier listings. Azerbaijan's largest HoReCa marketplace.",
+    "metaDesc": "HoReCa listings in Azerbaijan: equipment, food supplies, staff and suppliers. See prices and contact the seller directly, no middlemen.",
     "searchPlaceholder": "Search listings...",
     "newest": "Newest first",
     "cheapest": "Cheapest first",
@@ -83,7 +86,11 @@
     "error": "Error loading listings:",
     "apply": "Apply",
     "prev": "← Previous",
-    "next": "Next →"
+    "next": "Next →",
+    "metaDescCount": "{{count}} active HoReCa listings in Azerbaijan: equipment, food supplies, staff and suppliers. See prices and contact the seller directly.",
+    "intro": "Equipment, food supplies, staff and services for hotels, restaurants and cafés. Choose a category or search, then contact the seller directly.",
+    "categoryTitle": "{{category}}: listings and prices",
+    "categoryIntro": "{{category}} listings for the HoReCa sector. Contact the seller directly, no middlemen."
   },
   "filter": {
     "title": "Filters",
@@ -811,14 +818,15 @@
   },
   "suppliers": {
     "metaTitle": "Suppliers — HorecaHub.az",
-    "metaDesc": "Suppliers for Azerbaijan's HoReCa sector",
+    "metaDesc": "Supplier companies for restaurants, cafés and hotels in Azerbaijan: coffee, syrups, food, equipment. Open a profile and get in touch directly.",
     "title": "Suppliers",
     "subtitle": "Supplier companies for the HoReCa sector",
     "empty": "No suppliers yet"
   },
   "blog": {
     "back": "← Back to blog",
-    "notFound": "Article not found"
+    "notFound": "Article not found",
+    "metaDesc": "Analysis of Azerbaijan's HoReCa sector, market figures and practical advice."
   },
   "password": {
     "forgotMeta": "Reset password",
