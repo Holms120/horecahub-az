@@ -17,8 +17,8 @@ export default function Contact() {
     {
       Icon: Phone,
       label: t('contact.phone'),
-      value: '+994 055 622 29 12',
-      href: 'tel:+9940556222912',
+      value: '+994 55 622 29 12',
+      href: 'tel:+994556222912',
       color: 'bg-blue-50 text-blue-600',
     },
     {

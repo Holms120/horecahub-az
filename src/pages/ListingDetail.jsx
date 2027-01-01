@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import Seo, { metaText } from '../components/Seo'
 import {
   MapPin, Clock, Heart, Share2, ShieldCheck,
   ChevronLeft, Phone, ArrowRight,
-  Pencil, Trash2, Eye
+  Pencil, Trash2, Eye, MessageCircle, MessageSquare
 } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
@@ -15,7 +15,8 @@ import { useTranslation } from 'react-i18next'
 import { getInitialData } from '../lib/initialData'
 import { fetchListingByParam } from '../lib/listingQuery'
 import { listingBreadcrumbLd, listingLd } from '../lib/schema'
-import { categoryPath, listingPath } from '../lib/urls'
+import { SITE, categoryPath, listingPath } from '../lib/urls'
+import { formatPhone, telHref, whatsappHref } from '../lib/phone'
 import { useRelativeTime } from '../hooks/useRelativeTime'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
@@ -36,7 +37,7 @@ export default function ListingDetail() {
   const { t }        = useTranslation()
   const { id: param } = useParams()   // <slug>-<short id>, or a full UUID in old links
   const navigate     = useNavigate()
-  const { user }     = useAuth()
+  const { user, profile } = useAuth()
   const { catById, subById } = useCategories()
 
   const [initial] = useState(() => getInitialData(`listing:${param}`))
@@ -57,6 +58,9 @@ export default function ListingDetail() {
   const [phoneRevealed, setPhoneRevealed] = useState(false)
   const [sellerPhone, setSellerPhone]     = useState('')
   const [phoneFetching, setPhoneFetching] = useState(false)
+  // The server never sends the number, so the first render has none yet.
+  const [phoneLoaded, setPhoneLoaded]     = useState(false)
+  const loggedContact = useRef(null)
 
   const [copied, setCopied] = useState(false)
 
@@ -72,6 +76,7 @@ export default function ListingDetail() {
       setNotFound(false)
       setActiveImg(0)
       setPhoneRevealed(false)
+      setPhoneLoaded(false)
       const { row: data, missing: isMissing } = await fetchListingByParam(param, SELECT)
       if (ignore) return
 
@@ -87,6 +92,7 @@ export default function ListingDetail() {
       const normalized = normalizeListing(data)
       setListing(normalized)
       setSellerPhone(normalized.seller.phone || '')
+      setPhoneLoaded(true)
 
       const { data: simData } = await supabase
         .from('listings')
@@ -153,6 +159,14 @@ export default function ListingDetail() {
     }
   }
 
+  // One contact per visitor and listing view, whichever button they used. The
+  // owner's and admins' own clicks would only blur the numbers.
+  function logContact() {
+    if (loggedContact.current === id || profile?.is_admin || (user && user.id === listing?.userId)) return
+    loggedContact.current = id
+    supabase.from('phone_clicks').insert({ listing_id: id, user_id: user?.id || null }).then(() => {})
+  }
+
   async function revealPhone() {
     if (phoneRevealed) return
     setPhoneFetching(true)
@@ -164,7 +178,7 @@ export default function ListingDetail() {
         .single()
       setSellerPhone(data?.phone || '')
     }
-    supabase.from('phone_clicks').insert({ listing_id: id, user_id: user?.id || null }).then(() => {})
+    logContact()
     setPhoneRevealed(true)
     setPhoneFetching(false)
   }
@@ -223,6 +237,24 @@ export default function ListingDetail() {
     full: t('listingDetail.fullTime'),
     part: t('listingDetail.partTime'),
     both: t('listingDetail.both'),
+  }
+
+  const waHref = whatsappHref(sellerPhone, t('listingDetail.whatsappText', {
+    title: listing.title || subcatLabel || catLabel,
+    url: SITE + listingPath(listing),
+  }))
+
+  // Inactive for the moment it takes the number to arrive; gone if the seller
+  // has none.
+  function whatsappButton(layout, iconSize) {
+    if (isOwner || (phoneLoaded && !waHref)) return null
+    return (
+      <a href={waHref} target="_blank" rel="noopener noreferrer"
+        onClick={logContact} aria-disabled={!waHref}
+        className={`${layout} bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors flex items-center justify-center ${waHref ? '' : 'pointer-events-none'}`}>
+        <MessageCircle size={iconSize} /> WhatsApp
+      </a>
+    )
   }
 
   return (
@@ -354,6 +386,8 @@ export default function ListingDetail() {
 
           {/* CTAs */}
           <div className="flex flex-col gap-3 mb-6">
+            {whatsappButton('w-full py-3.5 gap-2', 18)}
+
             {/* Phone reveal / action buttons */}
             {!phoneRevealed ? (
               <button
@@ -370,24 +404,17 @@ export default function ListingDetail() {
               <div className="space-y-2">
                 <div className="w-full py-2.5 bg-gray-50 border border-gray-200 rounded-xl flex items-center justify-center gap-2">
                   <Phone size={15} className="text-gray-500" />
-                  <span className="font-bold text-navy">{sellerPhone || t('listingDetail.noPhone')}</span>
+                  <span className="font-bold text-navy">{formatPhone(sellerPhone) || t('listingDetail.noPhone')}</span>
                 </div>
-                <div className="flex gap-2">
+                {sellerPhone && (
                   <a
-                    href={sellerPhone ? `https://wa.me/${sellerPhone.replace(/[^0-9]/g, '')}` : undefined}
-                    target="_blank" rel="noopener noreferrer"
-                    className="flex-1 py-3 bg-green-500 text-white font-bold rounded-xl hover:bg-green-600 transition-colors flex items-center justify-center gap-2 text-sm"
-                  >
-                    💬 WhatsApp
-                  </a>
-                  <a
-                    href={sellerPhone ? `tel:${sellerPhone}` : undefined}
-                    className="flex-1 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm"
+                    href={telHref(sellerPhone)}
+                    className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-sm"
                   >
                     <Phone size={16} />
                     {t('common.callBtn')}
                   </a>
-                </div>
+                )}
               </div>
             )}
 
@@ -554,10 +581,12 @@ export default function ListingDetail() {
                 setChatSignal(s => s + 1)
                 document.getElementById('listing-chat')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
               }}
-              className="flex-1 py-3 border-2 border-blue-600 text-blue-600 font-bold rounded-xl text-sm hover:bg-blue-50">
-              {t('listingDetail.sendMessage')}
+              aria-label={t('listingDetail.sendMessage')}
+              className="flex-shrink-0 px-3.5 py-3 border-2 border-blue-600 text-blue-600 rounded-xl hover:bg-blue-50">
+              <MessageSquare size={18} />
             </button>
           )}
+          {whatsappButton('flex-1 py-3 gap-1.5 text-sm', 15)}
           {!phoneRevealed ? (
             <button onClick={revealPhone} disabled={phoneFetching}
               className="flex-1 py-3 bg-blue-600 text-white font-bold rounded-xl text-sm hover:bg-blue-700 disabled:opacity-70 flex items-center justify-center gap-1.5">
@@ -565,18 +594,11 @@ export default function ListingDetail() {
               {phoneFetching ? '...' : t('listingDetail.mobileContact')}
             </button>
           ) : (
-            <>
-              <a href={sellerPhone ? `https://wa.me/${sellerPhone.replace(/[^0-9]/g, '')}` : undefined}
-                target="_blank" rel="noopener noreferrer"
-                className="flex-1 py-3 bg-green-500 text-white font-bold rounded-xl text-sm hover:bg-green-600 flex items-center justify-center gap-1.5">
-                💬 WhatsApp
-              </a>
-              <a href={sellerPhone ? `tel:${sellerPhone}` : undefined}
-                className="flex-1 py-3 bg-blue-600 text-white font-bold rounded-xl text-sm hover:bg-blue-700 flex items-center justify-center gap-1.5">
-                <Phone size={15} />
-                {t('common.callBtn')}
-              </a>
-            </>
+            <a href={telHref(sellerPhone)}
+              className="flex-1 py-3 bg-blue-600 text-white font-bold rounded-xl text-sm hover:bg-blue-700 flex items-center justify-center gap-1.5">
+              <Phone size={15} />
+              {t('common.callBtn')}
+            </a>
           )}
         </div>
       </div>

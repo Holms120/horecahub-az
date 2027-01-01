@@ -176,7 +176,8 @@
     "notFound": "Elan tapılmadı",
     "notFoundDesc": "Bu elan mövcud deyil və ya silinmişdir.",
     "backToListings": "Elanlara qayıt",
-    "perMonth": "/ay"
+    "perMonth": "/ay",
+    "whatsappText": "Salam! HorecaHub.az-dakı \"{{title}}\" elanınızla bağlı yazıram: {{url}}"
   },
   "addListing": {
     "title": "Elan yerləşdir",

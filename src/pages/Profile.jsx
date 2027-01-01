@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { getInitialData } from '../lib/initialData'
 import { breadcrumbLd, itemListLd } from '../lib/schema'
 import { listingPath } from '../lib/urls'
+import { formatPhone, telHref } from '../lib/phone'
 
 export default function Profile() {
   const { t } = useTranslation()
@@ -190,9 +191,9 @@ export default function Profile() {
 
             <div className="flex items-center gap-5 text-sm text-gray-500 flex-wrap">
               {profile.city && <span className="flex items-center gap-1.5"><MapPin size={14} />{profile.city}</span>}
-              {profile.phone && <span className="flex items-center gap-1.5"><Phone size={14} />{profile.phone}</span>}
+              {profile.phone && <span className="flex items-center gap-1.5"><Phone size={14} /><a href={telHref(profile.phone)} className="hover:text-navy">{formatPhone(profile.phone)}</a></span>}
               {profile.account_type === 'supplier' && profile.phone2 && (
-                <span className="flex items-center gap-1.5"><Phone size={14} />{profile.phone2}</span>
+                <span className="flex items-center gap-1.5"><Phone size={14} /><a href={telHref(profile.phone2)} className="hover:text-navy">{formatPhone(profile.phone2)}</a></span>
               )}
               <span className="flex items-center gap-1.5"><Package size={14} />{listings.length} {t('profile.activeListings')}</span>
               {memberYear && <span className="flex items-center gap-1.5"><Calendar size={14} />{memberYear}{t('profile.memberSince')}</span>}
