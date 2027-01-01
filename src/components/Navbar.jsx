@@ -181,7 +181,7 @@ export default function Navbar() {
 
           {/* Desktop right: Search | Post | Lang | User */}
           <div className="hidden md:flex items-center flex-shrink-0 ml-auto">
-            <Link to="/listings" className="p-2 text-gray-500 hover:text-navy hover:bg-gray-50 rounded-lg transition-colors">
+            <Link to="/listings" aria-label={t('nav.search')} className="p-2 text-gray-500 hover:text-navy hover:bg-gray-50 rounded-lg transition-colors">
               <Search size={20} />
             </Link>
 

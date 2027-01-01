@@ -1,5 +1,6 @@
 {
   "nav": {
+    "search": "Search",
     "staff": "Staff",
     "suppliers": "Suppliers",
     "howItWorks": "How it works",
@@ -65,6 +66,7 @@
     "showLess": "Show less"
   },
   "listings": {
+    "sortLabel": "Sort by",
     "heading": "HoReCa listings",
     "title": "Listings — HorecaHub",
     "metaDesc": "HoReCa listings in Azerbaijan: equipment, food supplies, staff and suppliers. See prices and contact the seller directly, no middlemen.",
@@ -130,6 +132,7 @@
     "deleteError": "Failed to delete the listing. Please try again."
   },
   "listingDetail": {
+    "share": "Share",
     "back": "Back",
     "allListings": "Listings",
     "edit": "Edit",
@@ -507,7 +510,7 @@
     "contact": "Contact",
     "terms": "Terms of service",
     "privacy": "Privacy policy",
-    "copyright": "© 2026 HorecaHub.az. All rights reserved.",
+    "copyright": "© {{year}} HorecaHub.az. All rights reserved.",
     "systemActive": "System active"
   },
   "supplierCategories": {

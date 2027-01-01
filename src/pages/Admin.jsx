@@ -1926,7 +1926,9 @@ function CategoriesTab() {
   async function saveModal() {
     if (!modal) return
     setSaving(true)
-    const { mode, data } = modal
+    const { mode } = modal
+    // A stray space in an id breaks its translation lookup.
+    const data = { ...modal.data, id: modal.data.id?.trim() }
     const labels = {
       label: data.label,
       label_ru: data.label_ru?.trim() || null,

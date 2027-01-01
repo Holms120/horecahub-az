@@ -299,7 +299,7 @@ export default function Listings() {
           )}
         </div>
         <div className="relative">
-          <select value={sort} onChange={e => setSort(e.target.value)}
+          <select aria-label={t('listings.sortLabel')} value={sort} onChange={e => setSort(e.target.value)}
             className="appearance-none pl-3 pr-9 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 bg-white text-navy">
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
@@ -375,12 +375,13 @@ export default function Listings() {
           ) : (
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {listings.map(listing => (
+                {listings.map((listing, i) => (
                   <ListingCard
                     key={listing.id}
                     listing={listing}
                     viewCount={viewCounts[listing.id] || 0}
                     favorited={user ? favIds.has(listing.id) : false}
+                    priority={i < 2}
                   />
                 ))}
               </div>

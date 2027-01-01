@@ -1,5 +1,37 @@
 {
   "trailingSlash": false,
+  "images": {
+    "sizes": [
+      128,
+      384,
+      640,
+      1200
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "ehlgmylgsaegsazobexw.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      },
+      {
+        "protocol": "https",
+        "hostname": "ompxjixoiidxvvwrvzem.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      },
+      {
+        "protocol": "https",
+        "hostname": "b2b.milliana.az",
+        "pathname": "/**"
+      }
+    ]
+  },
   "rewrites": [
     {
       "source": "/sitemap.xml",

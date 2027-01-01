@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Camera, ImagePlus, LogOut } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
+import { shrinkImage } from '../lib/shrinkImage'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_MB = 5
@@ -43,11 +44,12 @@ export default function SupplierPhotoGate({ children }) {
     setUploading(true)
     setError('')
 
-    const ext = file.name.split('.').pop()
+    const upload = await shrinkImage(file)
+    const ext = upload.name.split('.').pop()
     const fileName = `${user.id}/${Date.now()}.${ext}`
     const { error: uploadErr } = await supabase.storage
       .from('avatars')
-      .upload(fileName, file, { upsert: true, contentType: file.type })
+      .upload(fileName, upload, { upsert: true, contentType: upload.type })
     if (uploadErr) { setError('Yüklənmə xətası: ' + uploadErr.message); setUploading(false); return }
 
     const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(fileName)

@@ -4,6 +4,7 @@ import { Camera, ChevronLeft, ChevronDown, CheckCircle2, AlertCircle, Loader2, T
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from 'react-i18next'
+import { shrinkImage } from '../lib/shrinkImage'
 
 export default function EditProfile() {
   const { t } = useTranslation()
@@ -115,11 +116,12 @@ export default function EditProfile() {
     let logoUrl = profile?.logo_url || null
 
     if (avatarFile) {
-      const ext      = avatarFile.name.split('.').pop()
+      const file     = await shrinkImage(avatarFile)
+      const ext      = file.name.split('.').pop()
       const fileName = `${user.id}/${Date.now()}.${ext}`
       const { error: uploadErr } = await supabase.storage
         .from('avatars')
-        .upload(fileName, avatarFile, { upsert: true, contentType: avatarFile.type })
+        .upload(fileName, file, { upsert: true, contentType: file.type })
 
       if (uploadErr) {
         setError(`${t('editProfile.uploadError')} ${uploadErr.message}`)

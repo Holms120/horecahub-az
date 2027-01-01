@@ -14,6 +14,7 @@ import { CITIES } from '../data/mockData'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
 import { useTranslation } from 'react-i18next'
+import { shrinkImage } from '../lib/shrinkImage'
 
 const ICON_MAP  = { ChefHat, Coffee, Thermometer, UtensilsCrossed, LayoutGrid, Wine, Users, Truck, Briefcase, Monitor, GraduationCap, Package, Store, ShoppingBasket, Shirt, Wrench, Printer, HardHat, Scale, ShieldCheck, GlassWater }
 
@@ -219,6 +220,12 @@ export default function AddListing() {
     return e
   }
 
+  // Each step replaces the form, so start the reader at its top.
+  function goToStep(n) {
+    setStep(n)
+    window.scrollTo(0, 0)
+  }
+
   function clearErr(field) {
     setStepErrors(prev => { const n = { ...prev }; delete n[field]; return n })
   }
@@ -244,7 +251,8 @@ export default function AddListing() {
 
     // Upload images in parallel. If any upload fails, abort instead of
     // silently creating a listing with fewer photos than the user chose.
-    const uploaded = await Promise.all(selectedFiles.map(async (file) => {
+    const uploaded = await Promise.all(selectedFiles.map(async (original) => {
+      const file     = await shrinkImage(original)
       const ext      = file.name.split('.').pop().toLowerCase()
       const fileName = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
       const { error: uploadErr } = await supabase.storage
@@ -824,7 +832,7 @@ export default function AddListing() {
 
       <div className="flex justify-between gap-3">
         {step > 0
-          ? <button onClick={() => setStep(s => s - 1)}
+          ? <button onClick={() => goToStep(step - 1)}
               className="px-6 py-3 border border-gray-200 text-navy font-semibold rounded-xl hover:bg-gray-50 transition-colors">
               {t('addListing.back')}
             </button>
@@ -838,7 +846,7 @@ export default function AddListing() {
                 const errs = step === 0 ? {} : getStepErrors()
                 if (Object.keys(errs).length > 0) { setStepErrors(errs); return }
                 setStepErrors({})
-                setStep(s => s + 1)
+                goToStep(step + 1)
               }}
               className={`px-8 py-3 font-bold rounded-xl transition-colors flex items-center gap-2 ${
                 canProceed() ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-gray-200 text-gray-500 cursor-not-allowed'

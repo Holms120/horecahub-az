@@ -45,29 +45,29 @@ export default function Footer() {
             <div className="mb-4">
               <Logo light height={30} />
             </div>
-            <p className="text-sm text-white/50 leading-relaxed mb-6">
+            <p className="text-sm text-white/70 leading-relaxed mb-6">
               {t('footer.desc')}
             </p>
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-white/40 text-xs">
+              <div className="flex items-center gap-2 text-white/60 text-xs">
                 <Phone size={12} />
                 <a href="tel:+994556222912" className="hover:text-white transition-colors">
                   +994 55 622 29 12
                 </a>
               </div>
-              <div className="flex items-center gap-2 text-white/40 text-xs">
+              <div className="flex items-center gap-2 text-white/60 text-xs">
                 <Mail size={12} />
                 <a href="mailto:horecahub.az@gmail.com" className="hover:text-white transition-colors">
                   horecahub.az@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-3 pt-1">
-                <a href="https://www.instagram.com/horecahub.az" target="_blank" rel="noreferrer"
-                  className="text-white/40 hover:text-white transition-colors">
+                <a href="https://www.instagram.com/horecahub.az" aria-label="Instagram" target="_blank" rel="noreferrer"
+                  className="text-white/60 hover:text-white transition-colors">
                   <Instagram size={16} />
                 </a>
-                <a href="https://www.facebook.com/profile.php?id=61589830914631" target="_blank" rel="noreferrer"
-                  className="text-white/40 hover:text-white transition-colors">
+                <a href="https://www.facebook.com/profile.php?id=61589830914631" aria-label="Facebook" target="_blank" rel="noreferrer"
+                  className="text-white/60 hover:text-white transition-colors">
                   <Facebook size={16} />
                 </a>
               </div>
@@ -76,7 +76,7 @@ export default function Footer() {
 
           {COLS.map(col => (
             <div key={col.title}>
-              <h4 className="text-xs font-semibold text-white/40 tracking-widest uppercase mb-5">
+              <h4 className="text-xs font-semibold text-white/60 tracking-widest uppercase mb-5">
                 {col.title}
               </h4>
               <ul className="space-y-3">
@@ -96,8 +96,8 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">
-            {t('footer.copyright')}
+          <p className="text-xs text-white/60">
+            {t('footer.copyright', { year: new Date().getFullYear() })}
           </p>
         </div>
       </div>

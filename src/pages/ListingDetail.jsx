@@ -20,6 +20,7 @@ import { formatPhone, telHref, whatsappHref } from '../lib/phone'
 import { useRelativeTime } from '../hooks/useRelativeTime'
 import { useCategories } from '../hooks/useCategories'
 import { catalogLabel } from '../lib/catalogLabel'
+import Photo from '../components/Photo'
 
 function linkifyText(text) {
   if (!text) return null
@@ -251,7 +252,7 @@ export default function ListingDetail() {
     return (
       <a href={waHref} target="_blank" rel="noopener noreferrer"
         onClick={logContact} aria-disabled={!waHref}
-        className={`${layout} bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors flex items-center justify-center ${waHref ? '' : 'pointer-events-none'}`}>
+        className={`${layout} bg-green-700 text-white font-bold rounded-xl hover:bg-green-800 transition-colors flex items-center justify-center ${waHref ? '' : 'pointer-events-none'}`}>
         <MessageCircle size={iconSize} /> WhatsApp
       </a>
     )
@@ -309,18 +310,19 @@ export default function ListingDetail() {
         {/* Gallery */}
         <div>
           <div className="aspect-square rounded-2xl overflow-hidden bg-gray-100 mb-3">
-            <img src={images[activeImg] || images[0]} alt={title}
+            <Photo src={images[activeImg] || images[0]} alt={title}
+              widths={[640, 1200]} sizes="(min-width: 1024px) 600px, 100vw"
               width="800" height="800" fetchPriority="high"
               className="w-full h-full object-cover" />
           </div>
           {images.length > 1 && (
             <div className="flex gap-2 overflow-x-auto pb-1">
               {images.map((src, i) => (
-                <button key={i} onClick={() => setActiveImg(i)}
+                <button key={i} onClick={() => setActiveImg(i)} aria-label={`${title} ${i + 1}`}
                   className={`flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-colors ${
                     activeImg === i ? 'border-blue-600' : 'border-gray-200 hover:border-gray-300'
                   }`}>
-                  <img src={src} alt="" loading="lazy" decoding="async" width="80" height="80" className="w-full h-full object-cover" />
+                  <Photo src={src} widths={[128]} sizes="80px" alt="" loading="lazy" decoding="async" width="80" height="80" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -339,12 +341,12 @@ export default function ListingDetail() {
             )}
             {listing.category === 'staff' && <span />}
             <div className="flex items-center gap-2">
-              <button onClick={toggleFavorite} disabled={favLoading}
+              <button onClick={toggleFavorite} disabled={favLoading} aria-label={t('listingCard.addToFavorites')}
                 className="p-2 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-50">
                 <Heart size={18} className={isFavorited ? 'fill-red-500 text-red-500' : 'text-gray-500'} />
               </button>
               <div className="relative">
-                <button onClick={handleShare}
+                <button onClick={handleShare} aria-label={t('listingDetail.share')}
                   className="p-2 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
                   <Share2 size={18} className="text-gray-500" />
                 </button>

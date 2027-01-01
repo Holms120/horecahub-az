@@ -520,8 +520,8 @@ export default function BlogPost() {
         <Link to="/blog" className="text-sm text-blue-600 hover:underline mb-6 inline-block">{t('blog.back')}</Link>
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">{category}</span>
-          <span className="text-xs text-gray-400">{date}</span>
-          <span className="text-xs text-gray-400">· {readTime}</span>
+          <span className="text-xs text-gray-500">{date}</span>
+          <span className="text-xs text-gray-500">· {readTime}</span>
         </div>
         <h1 className="text-3xl font-bold text-[#0A2342] mb-8 leading-snug">{title}</h1>
         <article
@@ -535,7 +535,7 @@ export default function BlogPost() {
           article ul li { color: #374151; margin-bottom: 0.4rem; line-height: 1.7; }
           article .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 1.5rem 0; }
           article .stat { background: #F0F7FF; border-radius: 12px; padding: 14px 16px; }
-          article .stat .label { display: block; font-size: 12px; color: #6B7280; margin-bottom: 4px; }
+          article .stat .label { display: block; font-size: 12px; color: #4B5563; margin-bottom: 4px; }
           article .stat .value { display: block; font-size: 18px; font-weight: 700; color: #0A2342; }
         `}</style>
       </div>
