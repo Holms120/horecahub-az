@@ -90,7 +90,7 @@ export default function Home() {
       const [latestRes, countRes, sellersRes] = await Promise.all([
         supabase
           .from('listings')
-          .select('*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)')
+          .select('*, profiles!left(id, full_name, company_name, account_type, logo_url)')
           .eq('status', 'active')
           .order('created_at', { ascending: false })
           .limit(6),

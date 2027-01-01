@@ -184,11 +184,15 @@ function EditUserModal({ user, onClose, onSaved }) {
     async function load() {
       const { data, error: err } = await supabase
         .from('profiles')
-        .select('full_name, company_name, phone, phone2, city, description, logo_url, supplier_categories')
+        .select('full_name, company_name, city, description, logo_url, supplier_categories')
         .eq('id', user.id)
         .maybeSingle()
       if (cancelled) return
       if (err || !data) { setError('Profil yüklənmədi: ' + (err?.message || '')); setLoading(false); return }
+      const { data: ph } = await supabase.rpc('get_contact_phones', { p_user_id: user.id })
+      if (cancelled) return
+      data.phone = ph?.[0]?.phone || ''
+      data.phone2 = ph?.[0]?.phone2 || ''
       setFullName(data.full_name || '')
       setCompanyName(data.company_name || '')
       setPhone(data.phone || '')
@@ -510,11 +514,11 @@ function ModerationTab({ adminId, onApprove }) {
     try {
       const { data, error: err } = await supabase
         .from('listings')
-        .select('id, title, category, city, images, user_id, created_at, profiles(id, full_name, company_name, phone)')
+        .select('id, title, category, city, images, user_id, created_at, profiles(id, full_name, company_name)')
         .eq('status', 'pending')
         .order('created_at', { ascending: false })
       if (err) { setError('Supabase xətası: ' + err.message); setLoading(false); return }
-      setListings(data || [])
+      setListings(await withSellerPhones(data || []))
     } catch (e) {
       setError('Moderasiya elanları yüklənərkən xəta: ' + (e.message || String(e)))
     } finally {
@@ -535,11 +539,12 @@ function ModerationTab({ adminId, onApprove }) {
       }, async (payload) => {
         const { data } = await supabase
           .from('listings')
-          .select('id, title, category, city, images, user_id, created_at, profiles(id, full_name, company_name, phone)')
+          .select('id, title, category, city, images, user_id, created_at, profiles(id, full_name, company_name)')
           .eq('id', payload.new.id)
           .single()
         if (data) {
-          setListings(prev => [data, ...prev])
+          const [withPhone] = await withSellerPhones([data])
+          setListings(prev => [withPhone, ...prev])
         }
       })
       .subscribe()
@@ -2293,6 +2298,16 @@ const TABS = [
   { id: 'feedback',   label: 'Rəylər',        icon: MessageCircle },
   { id: 'settings',   label: 'Ayarlar',       icon: Settings },
 ]
+
+// Seller phones are not readable from profiles any more (migration 021).
+// Admins get them through admin_users, which is admin-only.
+async function withSellerPhones(rows) {
+  const ids = [...new Set(rows.map(r => r.user_id).filter(Boolean))]
+  if (!ids.length) return rows
+  const { data } = await supabase.from('admin_users').select('id, phone').in('id', ids)
+  const byId = Object.fromEntries((data || []).map(u => [u.id, u.phone]))
+  return rows.map(r => r.profiles ? { ...r, profiles: { ...r.profiles, phone: byId[r.user_id] || '' } } : r)
+}
 
 export default function Admin() {
   const { signOut } = useAuth()

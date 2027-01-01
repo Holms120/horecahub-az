@@ -32,7 +32,7 @@ function linkifyText(text) {
   )
 }
 
-const SELECT = '*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)'
+const SELECT = '*, profiles!left(id, full_name, company_name, account_type, logo_url)'
 
 export default function ListingDetail() {
   const { t }        = useTranslation()
@@ -92,8 +92,14 @@ export default function ListingDetail() {
 
       const normalized = normalizeListing(data)
       setListing(normalized)
-      setSellerPhone(normalized.seller.phone || '')
-      setPhoneLoaded(true)
+      // Phones are not readable from profiles (migration 021); the RPC
+      // returns them only for sellers, the user themselves and admins.
+      if (normalized.userId) {
+        supabase.rpc('get_contact_phones', { p_user_id: normalized.userId })
+          .then(({ data: ph }) => { setSellerPhone(ph?.[0]?.phone || ''); setPhoneLoaded(true) })
+      } else {
+        setPhoneLoaded(true)
+      }
 
       const { data: simData } = await supabase
         .from('listings')
@@ -172,12 +178,8 @@ export default function ListingDetail() {
     if (phoneRevealed) return
     setPhoneFetching(true)
     if (!sellerPhone && listing?.userId) {
-      const { data } = await supabase
-        .from('profiles')
-        .select('phone')
-        .eq('id', listing.userId)
-        .single()
-      setSellerPhone(data?.phone || '')
+      const { data } = await supabase.rpc('get_contact_phones', { p_user_id: listing.userId })
+      setSellerPhone(data?.[0]?.phone || '')
     }
     logContact()
     setPhoneRevealed(true)

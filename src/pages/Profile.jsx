@@ -48,19 +48,25 @@ export default function Profile() {
   useEffect(() => {
     async function load() {
       if (profile?.id !== id) setLoading(true)
-      const [pRes, lRes] = await Promise.all([
-        supabase.from('profiles').select('id, full_name, company_name, phone, city, account_type, logo_url, description, created_at, supplier_categories, phone2').eq('id', id).single(),
+      const [pRes, lRes, phRes] = await Promise.all([
+        supabase.from('profiles').select('id, full_name, company_name, city, account_type, logo_url, description, created_at, supplier_categories').eq('id', id).single(),
         supabase
           .from('listings')
-          .select('*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)')
+          .select('*, profiles!left(id, full_name, company_name, account_type, logo_url)')
           .eq('user_id', id)
           .in('status', ['active', 'pending'])
           .order('created_at', { ascending: false }),
+        // Phones come from the RPC (migration 021): only for sellers, the
+        // user themselves and admins.
+        supabase.rpc('get_contact_phones', { p_user_id: id }),
       ])
 
       // Only a row known to be missing may be marked noindex; a failed request
       // on a page that is already showing its data changes nothing.
-      if (!pRes.error) { setProfile(pRes.data); setError('') }
+      if (!pRes.error) {
+        const ph = phRes.data?.[0]
+        setProfile({ ...pRes.data, phone: ph?.phone || '', phone2: ph?.phone2 || '' }); setError('')
+      }
       else if (['PGRST116', '22P02'].includes(pRes.error.code)) setError('not_found')
       else if (profile?.id !== id) setError('failed')
 
@@ -97,7 +103,7 @@ export default function Profile() {
 
       const { data: listingsData } = await supabase
         .from('listings')
-        .select('*, profiles!left(id, full_name, company_name, account_type, logo_url, phone)')
+        .select('*, profiles!left(id, full_name, company_name, account_type, logo_url)')
         .in('id', ids)
         .eq('status', 'active')
 
