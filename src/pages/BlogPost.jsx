@@ -530,7 +530,7 @@ const POST_CONTENT = {
         <ul>
         <li><strong>Lövhə və çöl reklamı:</strong> açıq məkanda reklam yerləşdirmək üçün ayrıca icazə lazımdır.</li>
         <li><strong>Musiqi:</strong> zalda musiqi səslənirsə, müəllif hüquqları üzrə razılaşma tələb oluna bilər.</li>
-        <li><strong>Alkoqol:</strong> satmağı planlaşdırırsınızsa, tələbləri açılışdan əvvəl Dövlət Vergi Xidmətindən dəqiqləşdirin. Mənbələr bu barədə fərqli məlumat verir.</li>
+        <li><strong>Alkoqol:</strong> restoran və kafedə satış üçün ayrıca lisenziya tələb olunmur: Lisenziyalar və icazələr haqqında Qanunun siyahısında belə icazə yoxdur. Məhsulda aksiz markası olmalı, 18 yaşdan kiçiklərə satılmamalıdır. Alkoqolun reklamı məhduddur.</li>
         </ul>
         <h2>6. Avadanlıq siyahısı</h2>
         <ul>
@@ -589,7 +589,7 @@ const POST_CONTENT = {
         <ul>
         <li><strong>Вывеска и наружная реклама:</strong> для размещения рекламы на открытом пространстве нужно отдельное разрешение.</li>
         <li><strong>Музыка:</strong> если в зале играет музыка, может потребоваться соглашение по авторским правам.</li>
-        <li><strong>Алкоголь:</strong> если планируете продажу, уточните требования в Государственной налоговой службе до открытия. Источники расходятся в этом вопросе.</li>
+        <li><strong>Алкоголь:</strong> для продажи в ресторане и кафе отдельная лицензия не требуется: в перечне Закона о лицензиях и разрешениях такого разрешения нет. На товаре должна быть акцизная марка, продавать его лицам младше 18 лет нельзя. Реклама алкоголя ограничена.</li>
         </ul>
         <h2>6. Список оборудования</h2>
         <ul>
@@ -648,7 +648,7 @@ const POST_CONTENT = {
         <ul>
         <li><strong>Signs and outdoor advertising:</strong> placing advertising in an open space needs a separate permit.</li>
         <li><strong>Music:</strong> if you play music, a copyright agreement may be required.</li>
-        <li><strong>Alcohol:</strong> if you plan to sell it, confirm the requirements with the State Tax Service before opening. Sources disagree on this point.</li>
+        <li><strong>Alcohol:</strong> restaurants and cafés need no separate licence to sell it: the Law on Licences and Permits lists none. Bottles must carry an excise stamp and must not be sold to anyone under 18. Alcohol advertising is restricted.</li>
         </ul>
         <h2>6. Equipment list</h2>
         <ul>
